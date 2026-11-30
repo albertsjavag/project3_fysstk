@@ -164,9 +164,13 @@ save_fig(fig, "methods_error_x")
 fig, ax = plt.subplots(figsize=(3.4, 3.2))
 for name in order:
     m = max_errors[name]
-    style = "--" if name in fd_variants else "-"                 # dashed: scheme, solid: networks
-    ax.errorbar(weeks, m.mean(axis=0), yerr=m.std(axis=0), fmt="o" + style, ms=3, capsize=2,
-                color=colors[name], label=name)
+    if name in fd_variants:
+        # The scheme is deterministic, so no spread: dashed line without error bars.
+        ax.plot(weeks, m.mean(axis=0), "o--", ms=3, color=colors[name], label=name)
+    else:
+        # Networks: mean over seeds with one standard deviation (for the naive net smaller than the marker).
+        ax.errorbar(weeks, m.mean(axis=0), yerr=m.std(axis=0), fmt="o-", ms=3, capsize=2,
+                    color=colors[name], label=name)
 ax.set_xscale("log")
 ax.set_yscale("log")
 ax.set_xticks(weeks)
