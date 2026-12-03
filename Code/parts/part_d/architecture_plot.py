@@ -25,6 +25,10 @@ for k, method in enumerate(finished):
     print(f"{labels[method]}: best {layers[a]} layers x {nodes[b]} nodes, learning rate {learning_rates[c]:g}: "
           f"validation {mean[a, b, c]:.2e} ± {std[a, b, c]:.0e}, training {time[a, b, c]:.1f} s, "
           f"{n_parameters(create_layers(sizes, np.random.default_rng(0)))} parameters")
+    # Node count at the best depth and learning rate: does widening still help? (No run above 50 nodes.)
+    for j, n in enumerate(nodes):
+        print(f"  {layers[a]} layers x {n} nodes: validation {mean[a, j, c]:.2e} ± {std[a, j, c]:.0e}, "
+              f"training {time[a, j, c]:.1f} s")
 
     # One dot per configuration, coloured by log10 of the mean validation cost; the best one ringed in red.
     ax = fig.add_subplot(1, len(finished), k + 1, projection="3d")
@@ -44,6 +48,8 @@ for k, method in enumerate(finished):
     colorbar = fig.colorbar(dots, ax=ax, location="left", pad=0.02, shrink=0.6)
     colorbar.set_label(r"$\log_{10}$ validation cost (mean squared residual)", fontsize=7)
 
-fig.subplots_adjust(left=0.03, right=0.97, bottom=0.06, top=0.98, wspace=0.45)
+# Wide side margins: the colour bar label on the far left and the learning-rate axis on the far right are
+# otherwise cut off.
+fig.subplots_adjust(left=0.10, right=0.92, bottom=0.06, top=0.98, wspace=0.45)
 with plt.rc_context({"savefig.bbox": "standard"}):       # the tight box cuts 3D axis labels
     save_fig(fig, "architecture")
