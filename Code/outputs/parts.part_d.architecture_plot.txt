@@ -2,7 +2,15 @@ kink-free trial: best 5 layers x 50 nodes, learning rate 0.01: validation 1.02e-
   5 layers x 10 nodes: validation 1.78e-02 ± 5e-03, training 10.6 s
   5 layers x 30 nodes: validation 1.19e-02 ± 2e-03, training 37.0 s
   5 layers x 50 nodes: validation 1.02e-02 ± 1e-03, training 50.9 s
+  5 layers x 50 nodes, learning rate 0.003: validation 1.83e-02 ± 7e-04
+  5 layers x 50 nodes, learning rate 0.01: validation 1.02e-02 ± 1e-03
+  5 layers x 50 nodes, learning rate 0.03: validation 7.28e-02 ± 6e-02
+  5 layers x 50 nodes, learning rate 0.1: validation 8.20e-01 ± 2e-03
 PINN: best 3 layers x 50 nodes, learning rate 0.003: validation 5.22e-04 ± 1e-04, training 73.9 s, 5301 parameters
   3 layers x 10 nodes: validation 1.76e-03 ± 6e-04, training 21.3 s
   3 layers x 30 nodes: validation 7.40e-04 ± 3e-05, training 51.3 s
   3 layers x 50 nodes: validation 5.22e-04 ± 1e-04, training 73.9 s
+  3 layers x 50 nodes, learning rate 0.003: validation 5.22e-04 ± 1e-04
+  3 layers x 50 nodes, learning rate 0.01: validation 8.28e-04 ± 1e-04
+  3 layers x 50 nodes, learning rate 0.03: validation 3.22e-03 ± 3e-04
+  3 layers x 50 nodes, learning rate 0.1: validation 8.00e-01 ± 1e+00

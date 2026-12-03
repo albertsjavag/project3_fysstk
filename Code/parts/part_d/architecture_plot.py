@@ -29,6 +29,10 @@ for k, method in enumerate(finished):
     for j, n in enumerate(nodes):
         print(f"  {layers[a]} layers x {n} nodes: validation {mean[a, j, c]:.2e} ± {std[a, j, c]:.0e}, "
               f"training {time[a, j, c]:.1f} s")
+    # Learning rate at the best depth and node count: does lowering it still help? (No run below 3e-3.)
+    for j, learning_rate in enumerate(learning_rates):
+        print(f"  {layers[a]} layers x {nodes[b]} nodes, learning rate {learning_rate:g}: "
+              f"validation {mean[a, b, j]:.2e} ± {std[a, b, j]:.0e}")
 
     # One dot per configuration, coloured by log10 of the mean validation cost; the best one ringed in red.
     ax = fig.add_subplot(1, len(finished), k + 1, projection="3d")
