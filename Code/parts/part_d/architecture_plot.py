@@ -33,6 +33,11 @@ for k, method in enumerate(finished):
     for j, learning_rate in enumerate(learning_rates):
         print(f"  {layers[a]} layers x {nodes[b]} nodes, learning rate {learning_rate:g}: "
               f"validation {mean[a, b, j]:.2e} ± {std[a, b, j]:.0e}")
+    # Configurations whose mean lies within one standard deviation of the best: these cannot be ranked.
+    print(f"  within one std of the best (mean below {mean[a, b, c] + std[a, b, c]:.2e}):")
+    for i, j, l in zip(*np.nonzero(mean <= mean[a, b, c] + std[a, b, c])):
+        print(f"    {layers[i]} layers x {nodes[j]} nodes, learning rate {learning_rates[l]:g}: "
+              f"validation {mean[i, j, l]:.2e} ± {std[i, j, l]:.0e}")
 
     # One dot per configuration, coloured by log10 of the mean validation cost; the best one ringed in red.
     ax = fig.add_subplot(1, len(finished), k + 1, projection="3d")
