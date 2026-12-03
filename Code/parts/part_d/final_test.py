@@ -57,7 +57,7 @@ extra = {}         # name -> seeds x (R² over the whole test grid, validation c
 for name, config in configs.items():
     u = net_solution(config["method"], config["activation"])
     measures[name] = np.zeros((n_seeds, len(taus), 4))
-    extra[name] = np.zeros((n_seeds, 3))
+    extra[name] = np.zeros((n_seeds, 5))
     for i in range(n_seeds):
         layers, history, timing = load_run(f"final_{name}_seed{i}")
         u_net = np.array([evaluate(u, layers, tau) for tau in taus])
@@ -65,7 +65,9 @@ for name, config in configs.items():
         for j, tau in enumerate(taus):
             measures[name][i, j] = error_measures(u_net[j], u_exact[j], x_test, tau)
         validation = np.nanmin(history[:, 2])
-        extra[name][i] = r2(u_net, u_exact), validation, timing["train"]
+        # The iteration with the lowest validation cost, whose weights were kept: shows whether the budget was enough.
+        best_iteration = history[np.nanargmin(history[:, 2]), 0]
+        extra[name][i] = r2(u_net, u_exact), validation, timing["train"], best_iteration, timing["steps"]
     configs[name]["n_parameters"] = n_parameters(layers)
 
 
@@ -123,7 +125,8 @@ print("--- Whole test grid (all times), validation cost and cost ---")
 for name in order:
     e = extra[name]
     time_text = (f"run time {1e3 * e[:, 2].mean():.1f} ms" if name in fd_variants
-                 else f"validation {e[:, 1].mean():.2e} ± {e[:, 1].std():.0e}   training {e[:, 2].mean():.0f} ± {e[:, 2].std():.0f} s")
+                 else f"validation {e[:, 1].mean():.2e} ± {e[:, 1].std():.0e}   training {e[:, 2].mean():.0f} ± {e[:, 2].std():.0f} s"
+                      f"   best iteration {e[:, 3].min():.0f}–{e[:, 3].max():.0f} of {e[0, 4]:.0f}")
     print(f"{labels.get(name, name):26s} R² {e[:, 0].mean():.6f}   {time_text}")
 
 # --- Figure: max error against time to expiry, before (part c nets) and after tuning ---

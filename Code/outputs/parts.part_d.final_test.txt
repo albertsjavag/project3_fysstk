@@ -22,11 +22,11 @@ PINN                       max 1.6e-03 ± 7e-04   RMSE 4.1e-04 ± 7e-05   rel. L
 naive trial (control)      max 8.0e-02 ± 3e-04   RMSE 2.1e-02 ± 7e-05   rel. L2 1.7e-02 ± 6e-05   price 7.512 ± 0.027
 kink-free ReLU (control)   max 2.5e-02 ± 1e-03   RMSE 5.6e-03 ± 7e-05   rel. L2 4.4e-03 ± 6e-05   price 2.357 ± 0.103
 --- Whole test grid (all times), validation cost and cost ---
-scheme 1/10                R² 0.999998   run time 2.7 ms
-scheme 1/100               R² 1.000000   run time 260.8 ms
-kink-free scheme 1/10      R² 1.000000   run time 4.7 ms
-kink-free trial            R² 1.000000   validation 1.52e-03 ± 8e-04   training 155 ± 6 s
-kink-free, uniform points  R² 1.000000   validation 5.40e-03 ± 3e-03   training 165 ± 2 s
-PINN                       R² 0.999988   validation 9.44e-05 ± 1e-05   training 333 ± 9 s
-naive trial (control)      R² 0.999897   validation 1.41e-03 ± 5e-04   training 168 ± 1 s
-kink-free ReLU (control)   R² 0.999994   validation 2.25e-03 ± 7e-04   training 88 ± 1 s
+scheme 1/10                R² 0.999998   run time 2.9 ms
+scheme 1/100               R² 1.000000   run time 294.7 ms
+kink-free scheme 1/10      R² 1.000000   run time 5.2 ms
+kink-free trial            R² 1.000000   validation 1.52e-03 ± 8e-04   training 155 ± 6 s   best iteration 3300–5350 of 6000
+kink-free, uniform points  R² 1.000000   validation 5.40e-03 ± 3e-03   training 165 ± 2 s   best iteration 4250–6000 of 6000
+PINN                       R² 0.999988   validation 9.44e-05 ± 1e-05   training 333 ± 9 s   best iteration 16950–19800 of 20000
+naive trial (control)      R² 0.999897   validation 1.41e-03 ± 5e-04   training 168 ± 1 s   best iteration 3250–5950 of 6000
+kink-free ReLU (control)   R² 0.999994   validation 2.25e-03 ± 7e-04   training 88 ± 1 s   best iteration 3450–6000 of 6000
