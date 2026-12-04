@@ -14,7 +14,7 @@ Figure~\ref{fig:architecture} shows our search for the lowest validation cost fo
 For PINN (right panel) the optimum is found at $3$ layers with $50$ nodes per layer, giving a validation cost of $5.22\times10^{-4}\pm0.0001$. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return (i.e. giving lower validation cost) for lowering the learning rate slows significantly down. A learning rate of $0.1$ compare to $0.03$ lowered the cost of $8.0\times10^{-1} / \, 3.22\times10^{-3} \approx 250$, while going from $0.01$ to $0.001$ only resulted in a decrease of $8.28\times10^{-4}/5.22\times10^{-4} \approx 1.6$.
 We are already using $20\,000$ training steps, and lowering the learning rate would demand extra steps, which has a cost. Note that three other configurations lie within the standard deviation of our best measure, so the margins are small, and concluding at one optimal configuration is not reasonable.
 
-For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. For the choice of layers, the optimum lie at the edge. Similar to lowering the learning rate for the PINN network, adding more nodes than 50 does not return meaningful value compared to the added computational cost. Going from $10$ to $30$ nodes results in a $1.19\times10^{-2}/\,1.78\times10^{-2} \approx 0.67$, i.e. a $33\%$ decrease in validation cost, but it takes $37\,\text{s} / 10.6\, \text{s} \approx 3.5$ times the time to compute. While, going from $30$ to $50$ nodes per layer only decreases the validation cost with $14\%$, while using around $1.4\tiems$ the time. Hence, we use $50$ nodes for the rest of the tuning. 
+For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. For the choice of layers, the optimum lie at the edge. Similar to lowering the learning rate for the PINN network, adding more nodes than 50 does not return meaningful value compared to the added computational cost. Going from $10$ to $30$ nodes results in a $1.19\times10^{-2}/\,1.78\times10^{-2} \approx 0.67$, i.e. a $33\%$ decrease in validation cost, but it takes $37\,\text{s} / 10.6\, \text{s} \approx 3.5$ times the time to compute. While, going from $30$ to $50$ nodes per layer only decreases the validation cost with $14\%$, while using around $1.4\timess$ the time. Hence, we use $50$ nodes for the rest of the tuning. 
 
 To find the optimal number of layer for the kink-free trial network, we trained it with $1, ... , 8$ layers with $5$ seeds each. In figure~\ref{fig:depth} we see the average across seeds, and each individual run plotted. As expected, the curve has almost flattened out around $5$ layers, suggesting we were close to the optimum. Going from $1$ to $2$ layers significantly improves the cost. An interesting find is the large variance across the $5$ seed for layers $6$ and $7$. Computing the $\max/ \min$ across the seeds give a ratio of around $8$ for layer $6$ and $7$, which is double that of $5$ layers. With $8$ hidden layers we get the same $\max$- to $\min$ ratio as for $5$ layers, combined with a slightly lower cost, it performs better than $5$ hidden layers. But considering the extra computational cost, its probably not worth the tradeoff going increasing from $64$ s to $98$ s.
 
@@ -85,3 +85,19 @@ Finally, we compare the tuned network to pre-tuning and to the scheme, both kink
 The y-axis is log-scale.}
 \label{fig:tuning_vs_expiry}
 \end{figure}
+
+\begin{table}[htbp]
+\caption{Final test: max $|u - u_{\text{exact}}|$ on the test grid at 1 week and 1 year to expiry; fractions are the grid spacing $\Delta x$. Networks: mean $\pm$ std over 10 seeds.}
+\label{tab:final_test}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Method & 1 week & 1 year \\
+\hline
+Scheme $1/10$           & $7.2\times10^{-3}$ & $2.2\times10^{-3}$ \\
+Scheme $1/100$          & $1.7\times10^{-4}$ & $2.1\times10^{-5}$ \\
+Kink-free scheme $1/10$ & $1.9\times10^{-5}$ & $4.0\times10^{-4}$ \\
+Kink-free trial         & $(1.8{\pm}0.8)\times10^{-5}$ & $(3.3{\pm}1.0)\times10^{-4}$ \\
+PINN                    & $(2.0{\pm}0.2)\times10^{-2}$ & $(1.6{\pm}0.7)\times10^{-3}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

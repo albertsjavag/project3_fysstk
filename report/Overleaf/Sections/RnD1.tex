@@ -9,12 +9,9 @@ First, to gain some visual understanding of the problem, we plot the 3D-surface 
 \label{fig:exact_solution}
 \end{figure}
 
-
 We study the numerical solution of the option with the explicit scheme as discussed in Sec~\ref{sec:theory}. Figure~\ref{fig:fd_profiles} show the absolute error between the scheme and the exact solution for partitions $\Delta x = 0.1$ and $=0.01$, focusing 1 week to maturity and 1 year. Both $\Delta x = 0.1$ and $0.01$ have a fixed $\alpha = \Delta \tau \,/ \, \Delta x^2 \approx 0.0385$ which is justified in Sec~\ref{sec:implementation}. 
 
-Before beginning, we run the scheme for $\sin(\pi x)$, and found that the error fall exactly like $\Delta x^2$ with a slope of $2$. Hence, making the grid $10$ times finer results in $100$ times less error. We also found that the absolute error is greater for $\tau = 0.2$ than for $\tau = 0.02$. 
-
-After a successful verification, we can apply the same scheme to the Option Pricing framework. Our main findings are that the error lies at $x = 0$ (i.e. in the kink where $S=K$) in 3 out of the 4 runs, and the exception is for 1 year ($1/100$) where the max error lies at $ x = 0.01$ , right beside zero. 
+After a successful implementation of the scheme in Section~\ref{sec:implementation} we can apply the same scheme to the Option Pricing framework. Our main findings are that the error lies at $x = 0$ (i.e. in the kink where $S=K$) in 3 out of the 4 runs, and the exception is for 1 year ($1/100$) where the max error lies at $ x = 0.01$ , right beside zero. 
 Also, the general trend is that the $\Delta x = 0.1$ grid generally has a higher error, as expected. For $\Delta x = 0.01$ the error is around $40\times$ smaller than than $\Delta x = 0.1$ on a one week contract, but around $100\times$ better for a one year contract. Close to maturity, a finer grid gives less gain due to the kink. 
 
 

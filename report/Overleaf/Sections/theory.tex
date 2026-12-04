@@ -91,20 +91,26 @@ This terminal condition will become the initial condition, which is needed to so
     \end{aligned}  
 \end{equation*}
 
-If $S = 0$ it can never come back since then $dS = \mu \cdot0 \,dt + \sigma \cdot0 \,dW = 0$., and therefore the payoff becomes $\max\{0-K,0\} = 0$ and  $C(0,t)=0$. Opposite, for a sufficiently large stock price, the call is almost certain to be exercised, and its value approaches the stock price minus the present value of the strike. 
+If $S = 0$ it can never come back since then 
+\begin{equation*}
+    dS = \mu \cdot0 \,dt + \sigma \cdot0 \,dW = 0,
+\end{equation*}
+and therefore the payoff becomes $\max\{0-K,0\} = 0$ and  $C(0,t)=0$. Opposite, for a sufficiently large stock price, the call is almost certain to be exercised, and its value approaches the stock price minus the present value of the strike. 
 
 For $S>0$ and $t<T$, the analytical solution is the Black--Scholes formula, 
-\begin{equation*}
+\begin{equation}
     C(S,t)=S\Phi(d_1)-Ke^{-r(T-t)}\Phi(d_2),
-\end{equation*}
+    \label{eq:bs_formula}
+\end{equation}
 where
-\begin{equation*}
+\begin{equation}
     d_1 =
     \frac{\ln(S/K)+(r+\sigma^2/2)(T-t)}
          {\sigma\sqrt{T-t}},
     \qquad
     d_2=d_1-\sigma\sqrt{T-t},
-\end{equation*}
+    \label{eq:d1_d2}
+\end{equation}
 and $\Phi$ is the standard normal cumulative distribution function. We will use this formula as the analytical reference when evaluating our numerical solutions. 
 
 \subsection{From Black--Scholes to the heat equation}
@@ -117,7 +123,7 @@ We first introduce the variables
     \tau=\frac{\sigma^2}{2}(T-t), \qquad
     k=\frac{2r}{\sigma^2}.
 \end{equation*}
-Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=0$, so our terminal condition becomes the initial condition, just as discussed.
+Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=T-t=0$, so our terminal condition becomes the initial condition, just as discussed.
 
 The logarithmic coordinate removes the dependence on $S$ from the coefficients. To also remove the first-derivative and zeroth-order terms, we write 
 \begin{equation*}
@@ -138,7 +144,9 @@ The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Tran
 \end{equation*}
 Notice that the initial condition has a kink at $x=0$, which corresponds to the strike price. Its first derivative jumps from $0$ to the left to $1$ on the right. This makes the region around the strike particularly challenging for our numerical methods near expiry and motivates the modified trial function introduced later (Section~\ref{sec:kinfree}).
 
-For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$ and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
+~
+
+[[For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$ and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
 Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t)}$ at the right gives 
 \begin{equation*}
     \begin{aligned}
@@ -148,7 +156,7 @@ Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t
         \left(e^L-e^{-k\tau}\right).
     \end{aligned}
 \end{equation*}
-These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. 
+These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. ]]
 
 \subsection{Analytical solutions}
 
@@ -159,7 +167,13 @@ Before solving the heat equation numerically, we need analytical solutions to co
 This gives us a smooth test problem for verifying our methods. The derivation by separation of variable is given in the appendix.
 
 On the whole real line, we can instead use the heat kernel,
-###finn frem formelen
+
+\begin{equation*}
+    G(x,\tau)=\frac{1}{\sqrt{4\pi\tau}}
+    \exp\left(-\frac{x^2}{4\tau}\right),
+    \qquad \tau>0.
+\end{equation*}
+
 For an initial profile $u_0$, the solution is
 \begin{equation*}
     u(x,\tau)=\int_{-\infty}^{\infty}
@@ -169,7 +183,14 @@ We will use this expression later to handle the kink in the transformed call pay
 
 %$\frac{\partial{S}}{\partial{T}}$
 
+\subsection{Explicit scheme}
 
+%1 giteret: xj, taoj osv
+%2 de to diffrenseapproksimasjonene
+%3 oppdateringsformelen
+%4 algoritmen: initialbetingelsene. Denne skal fungere på både sin og opsjon, noe vi tester i implementatio(?)
+%5 Stabilitet: betingelsen a ≤ 1/2 og hvorfor den gjelder. 
+%6 
 
 % ---- ALB: Networks osv ----
 \subsection{The networks}
@@ -188,7 +209,7 @@ output through a sequence of layers: an input layer, one or more hidden layers, 
 f^{l}\!\left(\boldsymbol{z}^{l}\right),
 \end{equation*}
 
-Where f is an activation function which introduces non-linearity. For our purpose, the input layer consists of two nodes $a^0 =(x, s)$ and one output layer with the networks output $a^L = N(x, s)$, where $x$ is the $\log$ moneyness given by $x = \ln(S/K)$ $\in (-1, 1)$ and $s$ is the time scaled between $0$ and $1$ given by $s = \tau/ \tau_{\max}$. In the last layer, no activation function $f$ is being used, as the output can be any real number, and an activation would lidmit it. 
+Where f is an activation function which introduces non-linearity. For our purpose, the input layer consists of two nodes $a^0 =(x, s)$ and one output layer with the networks output $a^L = N(x, s)$, where $x$ is the $\log$ moneyness given by $x = \ln(S/K)$ $\in (-1, 1)$ and $s$ is the time scaled between $0$ and $1$ given by $s = \tau/ \tau_{\max}$. In the last layer, no activation function $f$ is being used, as the output can be any real number, and an activation would limit it. 
 
 The activation function tanh is a rescaled sigmoid function mapping into $(-1, 1)$. With $\sigma(z) = 1/ (1 + e^{-z})$ we get~\cite[Sec.~8.6]{hjorthjensen2026}
 
