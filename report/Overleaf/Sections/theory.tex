@@ -30,7 +30,7 @@ and let Y be the process given by $Y_t = f(X_t,t)$. Then Itô's lemma states tha
 \begin{align*}
     (dt)^2 = 0,
     \\(dt)(dW_t) = 0,
-    \\d(W_t)^2 = dt.
+    \\(dW_t)^2 = dt.
 \end{align*}
 Following Itô's lemma, theprocess is described by
 \begin{align*}
@@ -44,4 +44,273 @@ A GBM is in fact a simple case of an Itô process, so Itô's lemma applies to ou
 
 \subsubsection{The Black-Scholes equation}
 
+Now that we know how the option price evolves, we can use this to derive the Black--Scholes equation. To replicate the option, we can use the assets already available to us. Consider a portfolio consisting of $\Delta_t$ shares of the stock and $\beta_t$ units in the money market account. Then the portfolio value is
+\begin{equation*}
+    \Pi_t = \Delta_t S_t + \beta_t B_t.
+\end{equation*}
+We adjust the holdings over time by moving money between the stock and the bank account, without adding or withdrawing money, which is called self-financing. Since $dB_t = rB_t dt$, the change in the portfolio value is then
+\begin{equation*}
+    d\Pi_t =
+    \left(\Delta_t\mu S_t+\beta_t rB_t\right)dt
+    + \Delta_t\sigma S_t\,dW_t.
+\end{equation*}
+ 
+If the portfolio replicates the option's payoff at expiry, the absence of arbitrage requires their values to agree before expiry as well. Thus,
+\begin{equation*}
+    \Pi_t = C(S_t,t).
+\end{equation*}
+Since their values agree at every time, their changes must also agree, so $d\Pi_t = dC_t$. Comparing the random terms
+with the expression from Itô's lemma, we therefore see that we need $\Delta_t=\partial C/\partial S$. Using the equality of the portfolio and option values,the remaining amount in the money market account is then
+\begin{equation*}
+    \beta_t B_t
+    = C(S_t,t)-\Delta_t S_t
+    = C-S_t\frac{\partial C}{\partial S}.
+\end{equation*}
+Matching the drift terms and substituting these holdings gives the Black--Scholes equation,
+\begin{equation}
+\label{eq:bs}
+    \frac{\partial C}{\partial t}
+    + \frac{1}{2}\sigma^2 S^2
+      \frac{\partial^2 C}{\partial S^2}
+    + rS\frac{\partial C}{\partial S}
+    - rC = 0.
+\end{equation}
+
+The full replication argument is given in Appendix~\ref{sec:replic}. Notice that the drift $\mu$, the expected return, has disappeared. This is because the option and its replicating portfolio have the same exposure to the stock, so the terms involving $\mu$ cancel. We therefore do not need to know the stock's expected return to price the option. 
+
+To determine the price we also need to specify the payoff. As seen earlier, a call has a specific payoff at expiry $t=T$. Therefore the terminal condition is the payoff
+\begin{equation*}
+    C(S,T) = \max\{S-K,0\}.
+\end{equation*}
+This terminal condition will become the initial condition, which is needed to solve any time-dependent PDE. We will come back to this later. The corresponding boundary behavior is 
+\begin{equation*}
+    \begin{aligned}
+        &C(0,t)=0, \\
+        & C(S,t)-\left(S-Ke^{-r(T-t)}\right)\longrightarrow 0
+    \quad \text{as } S\longrightarrow\infty.
+    \end{aligned}  
+\end{equation*}
+
+If $S = 0$ it can never come back since then 
+\begin{equation*}
+    dS = \mu \cdot0 \,dt + \sigma \cdot0 \,dW = 0,
+\end{equation*}
+and therefore the payoff becomes $\max\{0-K,0\} = 0$ and  $C(0,t)=0$. Opposite, for a sufficiently large stock price, the call is almost certain to be exercised, and its value approaches the stock price minus the present value of the strike. 
+
+For $S>0$ and $t<T$, the analytical solution is the Black--Scholes formula, 
+\begin{equation}
+    C(S,t)=S\Phi(d_1)-Ke^{-r(T-t)}\Phi(d_2),
+    \label{eq:bs_formula}
+\end{equation}
+where
+\begin{equation}
+    d_1 =
+    \frac{\ln(S/K)+(r+\sigma^2/2)(T-t)}
+         {\sigma\sqrt{T-t}},
+    \qquad
+    d_2=d_1-\sigma\sqrt{T-t},
+    \label{eq:d1_d2}
+\end{equation}
+and $\Phi$ is the standard normal cumulative distribution function. We will use this formula as the analytical reference when evaluating our numerical solutions. 
+
+\subsection{From Black--Scholes to the heat equation}
+
+Now that we have the Black--Scholes equation, we can transform it into the heat equation. This is very useful since the heat equation has a simpler form, allowing us to apply the numerical methods introduced below. 
+
+We first introduce the variables
+\begin{equation*}
+    x=\ln(S/K), \qquad
+    \tau=\frac{\sigma^2}{2}(T-t), \qquad
+    k=\frac{2r}{\sigma^2}.
+\end{equation*}
+Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=T-t=0$, so our terminal condition becomes the initial condition, just as discussed.
+
+The logarithmic coordinate removes the dependence on $S$ from the coefficients. To also remove the first-derivative and zeroth-order terms, we write 
+\begin{equation*}
+    C(S,t)=K\exp\left(
+        -\frac{k-1}{2}x-\frac{(k+1)^2}{4}\tau
+    \right)u(x,\tau).
+\end{equation*}
+Substituting this into the Black--Scholes equation gives 
+\begin{equation*}
+    \frac{\partial u}{\partial\tau}
+    =\frac{\partial^2u}{\partial x^2}.
+\end{equation*}
+The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Transforming the call payoff gives
+\begin{equation*}
+    u(x,0)=\max\left\{
+        e^{(k+1)x/2}-e^{(k-1)x/2},0
+    \right\}.
+\end{equation*}
+Notice that the initial condition has a kink at $x=0$, which corresponds to the strike price. Its first derivative jumps from $0$ to the left to $1$ on the right. This makes the region around the strike particularly challenging for our numerical methods near expiry and motivates the modified trial function introduced later (Section~\ref{sec:kinfree}).
+
+~
+
+[[For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$ and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
+Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t)}$ at the right gives 
+\begin{equation*}
+    \begin{aligned}
+        u(-L,\tau)&=0,\\
+        u(L,\tau)&=
+        e^{(k-1)L/2+(k+1)^2\tau/4}
+        \left(e^L-e^{-k\tau}\right).
+    \end{aligned}
+\end{equation*}
+These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. ]]
+
+\subsection{Analytical solutions}
+
+Before solving the heat equation numerically, we need analytical solutions to compare against. For the initial condition $u(x,0)=\sin(\pi x)$ on $[0,1]$, with zero boundary values, the solution is
+\begin{equation*}
+    u(x,\tau)=e^{-\pi^2\tau}\sin(\pi x).
+\end{equation*}
+This gives us a smooth test problem for verifying our methods. The derivation by separation of variable is given in the appendix.
+
+On the whole real line, we can instead use the heat kernel,
+
+\begin{equation*}
+    G(x,\tau)=\frac{1}{\sqrt{4\pi\tau}}
+    \exp\left(-\frac{x^2}{4\tau}\right),
+    \qquad \tau>0.
+\end{equation*}
+
+For an initial profile $u_0$, the solution is
+\begin{equation*}
+    u(x,\tau)=\int_{-\infty}^{\infty}
+    G(x-y,\tau)u_0(y)\,dy.
+\end{equation*}
+We will use this expression later to handle the kink in the transformed call payoff. 
+
 %$\frac{\partial{S}}{\partial{T}}$
+
+\subsection{Explicit scheme}
+
+%1 giteret: xj, taoj osv
+%2 de to diffrenseapproksimasjonene
+%3 oppdateringsformelen
+%4 algoritmen: initialbetingelsene. Denne skal fungere på både sin og opsjon, noe vi tester i implementatio(?)
+%5 Stabilitet: betingelsen a ≤ 1/2 og hvorfor den gjelder. 
+%6 
+
+% ---- ALB: Networks osv ----
+\subsection{The networks}
+\subsubsection{feed-forward neural network}
+A feed-forward neural network maps an input to an
+output through a sequence of layers: an input layer, one or more hidden layers, and an output layer~\cite{project2}.
+\begin{equation*}
+\boldsymbol{z}^{l}
+=
+\boldsymbol{a}^{l-1}\boldsymbol{W}^{l}
++
+\boldsymbol{b}^{l},
+\qquad
+\boldsymbol{a}^{l}
+=
+f^{l}\!\left(\boldsymbol{z}^{l}\right),
+\end{equation*}
+
+Where f is an activation function which introduces non-linearity. For our purpose, the input layer consists of two nodes $a^0 =(x, s)$ and one output layer with the networks output $a^L = N(x, s)$, where $x$ is the $\log$ moneyness given by $x = \ln(S/K)$ $\in (-1, 1)$ and $s$ is the time scaled between $0$ and $1$ given by $s = \tau/ \tau_{\max}$. In the last layer, no activation function $f$ is being used, as the output can be any real number, and an activation would limit it. 
+
+The activation function tanh is a rescaled sigmoid function mapping into $(-1, 1)$. With $\sigma(z) = 1/ (1 + e^{-z})$ we get~\cite[Sec.~8.6]{hjorthjensen2026}
+
+\begin{equation*}
+    \operatorname{tanh}(z) = 2\sigma(2z) - 1
+    \qquad
+    \operatorname{tanh}'(z) = 1 - \operatorname{tanh}^2(z)
+\end{equation*}
+
+The Gaussian error linear unit (GELU) is another smooth activation function. It lets large positive numbers through, but suppress large negative numbers~\cite[Sec.~(8.6.3)]{hjorthjensen2026}.
+\begin{equation}
+     \operatorname{GELU}(z) = z \Phi (z)
+     \label{eq:GELU}
+\end{equation}
+where $\Phi$ is the cumulative standard normal distribution. A similar but cheaper activation is swish which gates with the logistic function instead of the Gaussian one. Its formula is the same, only with the sigmoid function as describes above: $\operatorname{swish} = z\sigma(z)$. 
+
+The rectified linear unit (ReLU) is another activations function, but not at smooth at the two others. The second derivatives is zero which will give rise to some discussion. 
+
+\begin{equation*}
+    \operatorname{ReLU}(z) = \max(0,z),
+    \qquad
+    \operatorname{ReLU}'(z) =
+    \begin{cases}
+        1, & z>0, \\
+        0, & z<0.
+    \end{cases}
+\end{equation*}
+
+To differentiate the network with respect to its input we use automatic differentiation (autodiff), given by the following formulas ~\cite[Eq.~(9.6)]{hjorthjensen2026}
+
+\begin{equation}
+\begin{gathered}
+\frac{\partial^2 \boldsymbol{a}^l}{\partial x^2}
+= f''(\boldsymbol{z}^l) \odot \left( \frac{\partial \boldsymbol{z}^l}{\partial x} \right)^2
++ f'(\boldsymbol{z}^l) \odot \frac{\partial^2 \boldsymbol{z}^l}{\partial x^2}, \\
+\frac{\partial^2 \boldsymbol{z}^l}{\partial x^2}
+= \frac{\partial^2 \boldsymbol{a}^{l-1}}{\partial x^2} \boldsymbol{W}^l.
+\end{gathered}
+\label{eq:auto_diff}
+\end{equation}
+
+where the operator $\odot$ refer to a element wise product. This is essential to discuss whether the network truly solves the heat equation. A ReLU network has $f''=0$ and will no be able to show curvature, this is not picket up on by the residuals. 
+
+The heat equation explains how u changed with respect to $\tau$, but our networks only see $s$ the scaled time, so autodiff gives the derivative with respect to s. Applying the chain rule yields the factor $1/\tau_{\max}$.
+
+\begin{equation}
+\frac{\partial u}{\partial \tau} = \frac{1}{\tau_{\max}} \frac{\partial u}{\partial s}
+\label{eq:chain_tau}
+\end{equation}
+
+Furthermore, the residuals are calculated by the error from the heat equation. It uses no known solution for comparison, only the residual of the PDE. The residualt are calculaten in collocation points $(x_j, s_j)$ spread over the domain for $j = 1, ..., n$.
+
+\begin{equation}
+r(x,s) = \frac{\partial u}{\partial \tau} - \frac{\partial^2 u}{\partial x^2},
+\qquad
+C = \frac{1}{n} \sum_{i=1}^{n} r(x_i, s_i)^2
+\label{eq:cost}
+\end{equation}
+
+
+For the network have to gain some knowledge of the conditions of the PDE somehow, and one way to do so is to hard-code them in. We construct an $ u_{trial}$ such that the networks contribution is equal to zero for $x = -L,  L$ and when $s = 0$
+~\cite[p.~378]{hjorthjensen2026}
+
+\begin{equation}
+u_{\mathrm{trial}}(x,s) = g(x,\tau) + (x+L)(L-x)\, s\, N(x,s)
+\label{eq:trial}
+\end{equation}
+
+whats left when the boundary conditions set the net to zero is our initial guess of the solution $g$, which have to satisfy the boundary conditions and starting condition. A natural candidate for the g is a payoff function with a boundary correction, and with kink in $x = 0$. This naive g keeps the kink for all $\tau$, when in reality the solution is smooth. Also, the residuals can not see the kink. 
+
+Alternatively, one can choose a g without the problematic kink at $x = 0$ defined as
+
+\begin{equation}
+g_{\mathrm{kf}}(x,\tau) = R(x,\tau) + u_0(x) - \max(x,0) + \ell(x,\tau)
+\label{eq:kinkfree}
+\end{equation}
+
+where $R$ is defined as %\ref{R slik definert i BS teori}
+and $\ell$ is a straight line in $x$ which adjusts g hitting all boundary conditions for all time. 
+
+
+Another way to inform the network of the conditions is to implement them in the cost functions. For our trial network the cost is as defined in Equation~\ref{eq:cost} with $C_{\mathrm{trial}} = C$. In a physics-informed neural network (PINN) is a FFNN with a special cost function. In a PINN, $u = N(x, s)$ with no $g$ and no factor $(x +L)(L - x)s$ like in the trial functions. The conditions does not hold automatic and has to be implemented in the cost functions.
+
+\begin{equation}
+C_{\mathrm{PINN}} = C + w_{\mathrm{initial}} C_0 + w_{\mathrm{boundary}} C_b
+\label{eq:cost_pinn}
+\end{equation}
+
+Where $C$ is the same as for the trial networks, but we also adjust for how much it costs to break the conditions. Choosing the weights $w_{initial}$ and $w_{boundary}$ can be hard, since big weights instruct the network to adjust too much to the boundary conditions and thus adjusting less to the equation itself. $C_0$ is defines as the average of $(N(x, 0) - u_0(x))^2$, measuring how much the solution misses on the start condition. In a similar manner, $C_b $ is the average over $ (N( -L, s) - u_{\mathrm{left}})^2 + (N(L, s) - u_{\mathrm{right}})^2$ measures how much the network misses in the boundaries $u_{\mathrm{right}}$ and $u_{\mathrm{left}}$.
+
+
+With the cost defined, we want to investigate how to minimize them for the different networks. Adam ~\cite{kingma2015} updated each weights with a gliding average of the gradient divided by a gliding average of the gradient squared and corrects them both for starting at zero. 
+
+\begin{equation*}
+\begin{gathered}
+m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t, \quad
+v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2, \\
+\hat{m}_t = \frac{m_t}{1-\beta_1^t}, \qquad
+\hat{v}_t = \frac{v_t}{1-\beta_2^t}, \quad
+\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t
+\end{gathered}
+\label{eq:adam}
+\end{equation*}
+

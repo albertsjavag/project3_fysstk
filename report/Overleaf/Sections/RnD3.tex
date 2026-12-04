@@ -1,0 +1,103 @@
+\subsection{Tuning the networks}
+Now that we have compared the networks against the explicit scheme, we investigate how the networks can be improved further. 
+
+Figure~\ref{fig:architecture} shows our search for the lowest validation cost for the kink-free trial network and PINN. The naive networks has been left out on purpose because the error is structural at strike and the validation cost would not see it. We ran the two networks with $5$ layers $\times$ $3$ different nodes per layer $\times $ $4$ learning rates, a total of $60$ configurations, all calculated with $3$ different seeds. The networks use tanh for activation with 1000 uniformly distributed points. Both networks use adam for gradient descent, but $6\,000$ training steps is used for the trial network, while PINN uses $20\,000$. The PINN network has weights $w = 100$. Similar for both networks is the large error for learning rate $0.1$ combined with large networks. It results in a validation cost of $0.82$ for trial network [$5\times 50$], and $0.8$ for PINN [$3 \times 50$]. 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/architecture.png}
+\caption{Layers $\times$ nodes per layer $\times$ learning rates ($\log_{10}$). The color bar shows shows validation cost, averaging over three seed. The red circle marks the minimum.}
+\label{fig:architecture}
+\end{figure}
+
+
+For PINN (right panel) the optimum is found at $3$ layers with $50$ nodes per layer, giving a validation cost of $5.22\times10^{-4}\pm0.0001$. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return (i.e. giving lower validation cost) for lowering the learning rate slows significantly down. A learning rate of $0.1$ compare to $0.03$ lowered the cost of $8.0\times10^{-1} / \, 3.22\times10^{-3} \approx 250$, while going from $0.01$ to $0.001$ only resulted in a decrease of $8.28\times10^{-4}/5.22\times10^{-4} \approx 1.6$.
+We are already using $20\,000$ training steps, and lowering the learning rate would demand extra steps, which has a cost. Note that three other configurations lie within the standard deviation of our best measure, so the margins are small, and concluding at one optimal configuration is not reasonable.
+
+For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. For the choice of layers, the optimum lie at the edge. Similar to lowering the learning rate for the PINN network, adding more nodes than 50 does not return meaningful value compared to the added computational cost. Going from $10$ to $30$ nodes results in a $1.19\times10^{-2}/\,1.78\times10^{-2} \approx 0.67$, i.e. a $33\%$ decrease in validation cost, but it takes $37\,\text{s} / 10.6\, \text{s} \approx 3.5$ times the time to compute. While, going from $30$ to $50$ nodes per layer only decreases the validation cost with $14\%$, while using around $1.4\timess$ the time. Hence, we use $50$ nodes for the rest of the tuning. 
+
+To find the optimal number of layer for the kink-free trial network, we trained it with $1, ... , 8$ layers with $5$ seeds each. In figure~\ref{fig:depth} we see the average across seeds, and each individual run plotted. As expected, the curve has almost flattened out around $5$ layers, suggesting we were close to the optimum. Going from $1$ to $2$ layers significantly improves the cost. An interesting find is the large variance across the $5$ seed for layers $6$ and $7$. Computing the $\max/ \min$ across the seeds give a ratio of around $8$ for layer $6$ and $7$, which is double that of $5$ layers. With $8$ hidden layers we get the same $\max$- to $\min$ ratio as for $5$ layers, combined with a slightly lower cost, it performs better than $5$ hidden layers. But considering the extra computational cost, its probably not worth the tradeoff going increasing from $64$ s to $98$ s.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/depth.png}
+\caption{A kink-free network trained for $1, ..., 8$ layers with $50$ nodes each. The green line is the mean over the $5$ seeds, while each dot corresponds to a single trained network. The y-axis is log-scale}
+\label{fig:depth}
+\end{figure}
+
+Next, we bring our chosen architecture in our search for the correct activation function. For the kink-free trial network we use [$5 \times 50$] hidden layers. For PINN, our chosen architecture is [$3\times50$] hidden layers. In Figure~\ref{fig:activation} we measure the validation cost using different activation functions for our networks. $\operatorname{ReLU}$ is hatched, since we in theory cant trust it. For the trial network, GELU and swish gets the lowest error,  $6.2\times10^{-3}$ for GELU compared to tanh which got "$1.02\times10^{-2}$ (around $40\%$ decrease in validation cost), and the difference is bigger then the spread. The PINN network has tanh, GELU and swish all similar within their spread across seeds, so no conclusion can be made here. For both networks, GELU has a slightly lower mean validation than swish, so we choose it as our activation as we continue tuning the network. With that said, swish is a cheaper to compute and takes shorter time $84.4$s compared to $91.4$s for GELU (with the pinn network), it could be an equally good choice. 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/activations.png}
+\caption{Six activation functions used for kink-free trial networks (green) and PINN (blue). The dark part of the columns go up to (mean - std), and the light band shows the (mean $\pm$ std), so the true average lie at the single solid line near the top. Computed for $3$ different seeds. $\operatorname{ReLU}$ is hatched. For the kink-free trial network we used [$5\times50$] hidden layers, and [$3\times 50$] for the PINN.}
+\label{fig:activation}
+\end{figure}
+
+for the PINN network we need to study the choosing of weights. Figure~\ref{fig:loss_weights} show the balance between the error we get from predicting the equation versus predicting the initial condition. The network is trained with our chosen architecture [$3\times 50$] hidden layers, GELU and a learning rate of $0.003$, with $1000$ evenly spaced points and $20\,000$ training steps. For higher weights the picture is clear: we get better initial condition but worse residual. From $w = 1$ to $w=10\,000$ the initial condition goes from $8.9\times10^{-5}$ to $4.3\times10^{-6}$, and the residual from $3.7\times10^{-5}$, to $3.3\times10^{-2}$. The initial starts of around $20$ times better, and at $w = 10\, 000$ the residual is around $900$ times worse. The two curves cross in between $w = 1$ and $w =10$. The lowest total cost is $1.12\times10^{-4}$ with $w = 10$, so this is our choice for weights going forward. 
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/loss_weights.png}
+\caption{Trained a PINN with different weights. y-axis show each term measured with no weights after training. The blue show the residuals, and red shows initial conditions (payoff). The bands mark $\pm$ one std. over $3$ seed. The boundary conditions term is left out due to low numbers ($10^{-7}$ to $10^{-5}$) and would only disturb the figure.}
+\label{fig:loss_weights}
+\end{figure}
+
+In Section~\ref{sec:implementation} we find Figure~\ref{fig:collocation}, which describes how we explore having collocation points uniformly distributed versus having more points near the kink which is where the network struggle to learn. With half of the points inside the box where $|x| <0.2$ and $s < 0.1$ we train both the kink-free network and PINN with $n \in \{250, 1000, 4000\}$ points. Architecture and choice of hyperparameters are otherwise as chosen up to this point. For the kink-free trial network, adding more points helps, but the reward decreases for larger $n$. We also found that the clustered points only helped the trial network for $n = 4000$, it is around $2$ times better with error $1.77\times10^{-3}$ compared to $3.83\times10^{-3}$. For $n = 250$ and $1000$ the uniformly distributed points gave a lower validation cost. For the PINN, clustering points near the kink never resulted in a lower cost, thus evenly spaced points appear beneficial here. The lowest error for PINN came to $1.03\times10^{-4}$ with $n = 4000$ points. 
+
+
+Every scan up to this points used Adam for gradient descent, but we have to verify that it actually performs best in our context. We implement a quick scan for this purpose by trained the trial network with [$5\times 50 $] (GELU) hidden layers, 1000 uniformly distributed points, $6\,000$ training steps and $3$ different seeds. The results are clear, Adam has the lowest validation cost of $6.25\times10^{-3}$, around twice as low than RMSProp which got $1.39\times10^{-2}$. Plain gradient descent and momentum both lie in the same range with much higher validation cost than Adam, e.g. plain with a cost of $0.168$ is around $27$ times worse than Adam. Again Adam chooses the best leaning rate for the trial network to be $0.01$ like in the architecture scan in Figure~\ref{fig:architecture}.
+
+
+
+In Table~\ref{tab:hyperparameters} we summarize our final configurations, summarizing all of the scans in this section. We found the optimal architecture for the trial network to be [$5\times50$] hidden layers, while for PINN we cant conclude as three other network lie within one std. of the best architecture, but choosing the best gives [$3\times 50$]. We could not distinguish GELU and swish in any meaningful way besides GELU having a little bit lower error on average. Both would be good choices, but we are using GELU for our final test. We have confirmed that the best learning rate is $0.001$ for  the trial network. For PINN we have not found the optimum, but the returns we get from lowering the learning rate is not worth the extra compute. For optimization, Adam clearly was our best choice for the trial network, but this is not tested for the PINN. Furthermore, both networks preferred $n= 4000$ points, but only the trial network did better with clustered points near the kink. The optimal weights was found to be $w =10$ for the PINN. For the trial network validation cost was at its lowest between $3300$ and $5350$ out of $6000$ iterations, so the budget was enough. For PINN it was between $16\,950$ and $19\,800$ of $20\,000$, so right near the end. More iterations here might help, but this is not tested. 
+ 
+\begin{table}[htbp]
+\centering
+\caption{A summary of our chosen hyper-parameters after tuning the network. Training time here refers to the final training, not from any previous scan.}
+\label{tab:hyperparameters}
+\begin{tabular}{lcc}
+\hline\hline
+Hyperparameter & Kink-free trial & PINN \\
+\hline
+Hidden layers $\times$ nodes & $5 \times 50$ & $3 \times 50$ \\
+Parameters                   & 10\,401 & 5\,301 \\
+Activation                   & GELU & GELU \\
+Learning rate $\eta$         & $10^{-2}$ & $3\times10^{-3}$ \\
+Optimizer                    & Adam & Adam \\
+Training steps               & 6\,000 & 20\,000 \\
+Collocation points           & 4\,000, kink & 4\,000, uniform \\
+Weights $w_{\mathrm{initial}} = w_{\mathrm{boundary}}$ & -- & 10 \\
+Seeds                        & 10 & 10 \\
+Training time                & $155 \pm 6$ s & $333 \pm 9$ s \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+Finally, we compare the tuned network to pre-tuning and to the scheme, both kink-free and plain with $\Delta x = 1/10$. For the first time we use the exact solution $u_{exact}$ when we in Figure~\ref{fig:tuning_vs_expiry} plot the $\max$ error of the networks against different times to expiry. 
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/tuning_vs_expiry.png}
+\caption{$\max$ error against time to expiry between $1$week and $1$year. The gray dashed line shows the scheme with $\Delta x= 1/10$, and the gray dotted is the kink-free scheme with the same $\Delta x$. The green dashed shows the kink-free trial network before tuning, and the green solid line shows the same network after tuning. Similarly, blue dashed and solid lines are PINN before and after tuning. $u_{exact}$ is used for the first time.
+The y-axis is log-scale.}
+\label{fig:tuning_vs_expiry}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Final test: max $|u - u_{\text{exact}}|$ on the test grid at 1 week and 1 year to expiry; fractions are the grid spacing $\Delta x$. Networks: mean $\pm$ std over 10 seeds.}
+\label{tab:final_test}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Method & 1 week & 1 year \\
+\hline
+Scheme $1/10$           & $7.2\times10^{-3}$ & $2.2\times10^{-3}$ \\
+Scheme $1/100$          & $1.7\times10^{-4}$ & $2.1\times10^{-5}$ \\
+Kink-free scheme $1/10$ & $1.9\times10^{-5}$ & $4.0\times10^{-4}$ \\
+Kink-free trial         & $(1.8{\pm}0.8)\times10^{-5}$ & $(3.3{\pm}1.0)\times10^{-4}$ \\
+PINN                    & $(2.0{\pm}0.2)\times10^{-2}$ & $(1.6{\pm}0.7)\times10^{-3}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
