@@ -13,6 +13,8 @@ When we calculated the absolute error of the scheme for different $\Delta x$ we 
 \end{equation*}
 which leaves it well under the stability limit of $\alpha < 1/2$. With the same $\alpha$ for all grids the time step $\Delta\tau = \alpha \Delta x^2$ becomes shorter on finer grids. 
 
+ As discussed in Sec~\ref{sec:theory}, we change variable to  $x = \log(S/K)$ so strike lies at $x = 0$. Our domain is $x \in [-1, 1]$ which corresponds to $S \in [36.8, 271.8]$. 
+
 Finally, we turn to justifying why we use $x \in [-L, L] = [-1, 1]$. We ran the shcme for each combination of our right boundary, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the bigges error lies. For the left boundary we say that the option is worth $0$. At the right boundary we ran with  $C \approx S$ and $C = S - K e^{-r(T -t)}$, ie. the stock price minus the discounted present value you pay. The first method yields an error of $\sim 100$ from the true option price at the boundary. It forgets that we have to pay $K$ for the stock. The second method correctly places the biggest error near strike, and a small error of $0.017$ on one week and $0.002$ on a year, so the boundary does not contribute. Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61)$ on a one year contract, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. $L= 1$ leaves the rest of the error near the kink like we found. 
 
 
