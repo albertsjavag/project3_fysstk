@@ -1,18 +1,71 @@
 
-When we calculated the absolute error of the scheme we found an inconsistency: the error relied on both $\Delta x$ and $\alpha$. Therefore, we chose to fix $\alpha$ for all $\Delta x$ 
+\subsubsection{Code and reproducibility}
+All necessary code for this project is gathered in a $\texttt{Code/}$ folder. In there lies a $\texttt{src/}$ folder, where all reusable code is implemented, i.e. our methods, like the scheme and the training of the networks etc. Each experiment lie in its own script in $\texttt{parts/}$. Every number in this report can be found in $\texttt{outputs/}$. In $\texttt{results/}$ we find $\texttt{.npz}$ files with the results from all the scans, like trained networks and validation cost. The test functions can all be found in the $\texttt{tests/}$ folder.
+The three sources to randomness are the initial weights in the networks, where the collocation points end up and, lastly, where the validation points land. Each has its own standard configuration for seeds derived from one base-seed, so changing one does not affect the other. We used either $3$ or $5$ different seeds depending on how costy the methods are, but for the final numbers we used $10$ seeds.
+
+To give a reference on computational time in this report: everything is run on a MacBook Air (15", 2025) with Apple M4-chip and 16 GB memory. Both the schemes and the networks are run locally on the processor (CPU). 
+
+\subsubsection{The explicit scheme}
+When we calculated the absolute error of the scheme for different $\Delta x$ we found an inconsistency: the error relied on both $\Delta x$ and $\alpha$. Therefore, we chose to fix $\alpha$ for all $\Delta x$. Since we are going to compare $1$ week before maturity and $1$ year before maturity, it is important that $\alpha$ lands on $1$ week exactly, and thus also landing on $1$ year automatically. We chose 
+\begin{equation*}
+    \alpha = \frac{\Delta\tau}{\Delta x^2} = \frac{\tau_1}{(0.1)^2} \approx 0.0385,
+\qquad \tau_1 = \frac{\tau_{\max}}{52}
+\end{equation*}
+which leaves it well under the stability limit of $\alpha < 1/2$. With the same $\alpha$ for all grids the time step $\Delta\tau = \alpha \Delta x^2$ becomes shorter on finer grids. 
+
+Finally, we turn to justifying why we use $x \in [-L, L] = [-1, 1]$. We ran the shcme for each combination of our right boundary, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the bigges error lies. For the left boundary we say that the option is worth $0$. At the right boundary we ran with  $C \approx S$ and $C = S - K e^{-r(T -t)}$, ie. the stock price minus the discounted present value you pay. The first method yields an error of $\sim 100$ from the true option price at the boundary. It forgets that we have to pay $K$ for the stock. The second method correctly places the biggest error near strike, and a small error of $0.017$ on one week and $0.002$ on a year, so the boundary does not contribute. Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61)$ on a one year contract, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. $L= 1$ leaves the rest of the error near the kink like we found. 
 
 
+Big $\mathcal{O}(\Delta x^{-3})$, i.e. making the grid twice as smooth increase the computational cost of a factor $8$. 
+
+\subsubsection{The networks}
+input output osv, linear output.
+
+$\texttt{jax.grad}$
+
+Since GELU can be costly to compute
+\begin{equation*}
+    \operatorname{GELU}(z) \approx \frac{z}{2}
+    \Big( 1 + \operatorname{tanh}\Big[ \sqrt{\frac{2}{\pi}}(z + 0.044715z^3)\Big]\Big)
+\end{equation*}
+
+which agrees with equation~\ref{eq:GELU} better than $5\times10^{-4}$ everywhere on $[-8, 8]$\cite[Eq.~(8.27)]{hjorthjensen2026}. Our use of \texttt{jax} uses this approximation. 
+
+
+Vi bruker jax.nn.gelu som har apprpximate = True, altså bruker tanh tilnærmingen. 
+
+
+\subsubsection{Training and evaluation}
+Stopping the calidation cosst every 50. step. 
+
+The three point sets: collocation, validation and test. 
+
+- for the final test we check against the true BS call option price. 
+- trainign times are reported in (single runs?)
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{Code/figures/collocation.png}
+\caption{A total of $1000$ points with \textbf{halv} uniformly distributed over the whole domain, and \textbf{half} in a box near strike given by $|x| < 0.2$ and $s < 0.1$.}
+\label{fig:collocation}
+\end{figure}
+
+\subsubsection{Testing}
+There are $26$ test functions written with describing names that all pass, verifying our methods. 
 The calculated call option price at $S = K$ came out to $10.4506$, which is the correct solution (REF generell kunnskap?)
 
 
-Har laget masse testfunksjoner som tester metodene våres bla bla. verdt å nevne
 
 
-Big $\mathcal{O}
-(n*log(n))$ eller noe slikt. kom tilbake og se sener.
 
 
-takeaway 7: repreduserbarhet: results/ har alle npz filene fra tunge computations slik at å kjøre plots tar bare sekunder. Man trenger altså ikke å runne timer med kode kun for å justere plots. 
+For autodiff, we used \texttt{jax.grad} one point at the time.
 
-Skriv hvilken prsessor koden har kjørt på for sammenligning av tider osv. 
+
+
+
+
+
+
 
