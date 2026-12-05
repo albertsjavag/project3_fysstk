@@ -2,9 +2,10 @@ import numpy as np
 
 from src.training import train_config, RESULTS_DIR
 
-methods = ["kink_free", "pinn"]      # the naive net is a control in final_test:its validation cost is blind to the kink
+# The naive net is left out: its validation cost is blind to the kink (it is a control in final_test).
+methods = ["kink_free", "pinn"]
 n_cols = [250, 1000, 4000]
-placements = ["uniform", "kink"]     # "kink": half of the points near the kink, |x| < 0.2 and the first tenth of the time
+placements = ["uniform", "kink"]     # "kink": half of the points in |x| < 0.2, s < 0.1
 n_seeds = 3
 
 for method in methods:

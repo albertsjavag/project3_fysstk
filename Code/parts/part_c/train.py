@@ -6,7 +6,7 @@ from src.network import create_layers, to_jax, n_parameters
 from src.costs import trial_solution, kink_free_trial_solution, hard_cost, pinn_cost
 from src.training import train, interior_points, initial_points, boundary_points, save_run
 
-# Shared settings, the same for all networks so the comparison is fair. Will tune later
+# Shared settings, the same for all networks so the comparison is fair.
 n_seeds = 5
 sizes = [2, 30, 30, 1]
 learning_rate = 1e-2

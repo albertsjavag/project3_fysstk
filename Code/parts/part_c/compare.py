@@ -16,7 +16,7 @@ n_seeds = 5
 weeks = [1, 2, 4, 8, 13, 26, 52]
 taus = [sigma**2 / 2 * w / 52 for w in weeks]
 x_test = np.linspace(-L, L, 401)
-i_week, i_year = 0, len(weeks) - 1          # columns for 1 week and 1 year
+i_week, i_year = 0, len(weeks) - 1
 
 nets = {
     "naive trial": lambda layers, X: trial_solution(layers, X, bs_initial, bs_right_boundary, -L, L, tau_max),
@@ -24,8 +24,7 @@ nets = {
                                                                   bs_right_boundary, -L, L, tau_max),
     "PINN": lambda layers, X: network(layers, X),
 }
-run_names = {"naive trial": "naive", "kink-free trial": "kink_free", "PINN": "pinn"}   # file names in results/
-# One colour per method in every figure: grey/black for the scheme, colours for the networks.
+run_names = {"naive trial": "naive", "kink-free trial": "kink_free", "PINN": "pinn"}
 colors = {"scheme 1/10": "black", "scheme 1/100": "0.55", "kink-free scheme 1/10": "tab:olive",
           "naive trial": "tab:red", "kink-free trial": "tab:green", "PINN": "tab:blue"}
 
@@ -143,7 +142,7 @@ for name, u in nets.items():
 
 fig, axes = plt.subplots(2, 1, figsize=(3.2, 3.8), sharex=True)
 for ax, j, label in [(axes[0], i_week, "1 week"), (axes[1], i_year, "1 year")]:
-    # Only the coarse scheme here, to keep the panels readable; the other variants are in error_vs_expiry and the table.
+    # Only the coarse scheme, to keep the panels readable; the other variants are in error_vs_expiry.
     x, u_fd = fd_solutions["scheme 1/10"]
     ax.semilogy(x, np.abs(u_fd[j] - bs_exact(x, taus[j])), "o-", ms=2, color=colors["scheme 1/10"], label="scheme 1/10")
     for name, u in nets.items():
@@ -168,7 +167,7 @@ for name in order:
         # The scheme is deterministic, so no spread: dashed line without error bars.
         ax.plot(weeks, m.mean(axis=0), "o--", ms=3, color=colors[name], label=name)
     else:
-        # Networks: mean over seeds with one standard deviation (for the naive net smaller than the marker).
+        # Networks: mean ± one standard deviation over seeds.
         ax.errorbar(weeks, m.mean(axis=0), yerr=m.std(axis=0), fmt="o-", ms=3, capsize=2,
                     color=colors[name], label=name)
 ax.set_xscale("log")

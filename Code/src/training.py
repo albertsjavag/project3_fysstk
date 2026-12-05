@@ -25,13 +25,10 @@ def boundary_points(n, x_edge):
     s = np.linspace(0, 1, n)
     return jnp.asarray(np.column_stack([x, s]))
 
-# Training:
 
 def train(cost_fn, params, n_iter=2000, learning_rate=1e-2, every=50, validation_fn=None, optimizer="adam"):
-    # Training loop from adam_minimise (week42monday cell 26); the update itself is optimiser_step from our
-    # projects 1 and 2 ("plain", "momentum", "adagrad", "rmsprop" or "adam"). Returns the parameters with the
-    # lowest validation value when validation_fn is given, else the last ones; the history (iteration, cost,
-    # validation); and the time.
+    # Training loop from adam_minimise (week42monday, cell 26), with optimiser_step from our projects 1 and 2.
+    # With validation_fn, the parameters with the lowest validation value are returned, else the last ones.
     leaves, treedef = jax.tree_util.tree_flatten(params)       # optimiser_step updates one array at a time
 
     @jax.jit
@@ -42,12 +39,10 @@ def train(cost_fn, params, n_iter=2000, learning_rate=1e-2, every=50, validation
         params = jax.tree_util.tree_unflatten(treedef, [theta for theta, _ in updated])
         return params, [state for _, state in updated], cost
 
-    # Every running quantity starts at zero, so the state has the same structure in every step and step is
-    # compiled only once.
+    # All running quantities start at zero, so the state keeps its structure and step is compiled only once.
     states = [{"v": jnp.zeros_like(theta), "m": jnp.zeros_like(theta), "r": jnp.zeros_like(theta)} for theta in leaves]
 
-    # The first calls compile step (and the validation); time them on their own, so the training time below
-    # is training only.
+    # The first calls compile; timed on their own, so the training time below is training only.
     t0 = time.perf_counter()
     jax.block_until_ready(step(params, states, 1.0))
     if validation_fn is not None:
@@ -146,7 +141,7 @@ def train_config(method, seed_offset=0, sizes=(2, 30, 30, 1), activation="tanh",
                                     validation_fn=validation_fn, optimizer=optimizer)
     if name is not None:
         save_run(name, params, history, timing)
-    # A diverged run can give NaN; count it as infinitely bad, since np.argmin would otherwise pick NaN as the best.
+    # A diverged run gives NaN; count it as infinitely bad, or np.argmin would pick it as the best.
     validation = np.where(np.isnan(history[:, 2]), np.inf, history[:, 2]).min()
     return {"params": params, "history": history, "timing": timing, "validation": float(validation),
             "n_parameters": n_parameters(params)}

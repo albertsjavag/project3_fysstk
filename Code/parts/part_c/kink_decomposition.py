@@ -43,7 +43,7 @@ axes[0].plot(x, g_kink_free(x, tau), color="tab:green", ls=":", label="kink-free
 axes[0].set_ylabel(r"$u$")
 axes[0].legend(fontsize=7, loc="upper left")
 
-# What the network must learn: the exact solution minus g (the label says the quantity, the caption its meaning).
+# What the network must learn: the exact solution minus g.
 axes[1].plot(x, u_exact - g_naive(x, tau), color="tab:red", label="naive $g$")
 axes[1].plot(x, u_exact - g_kink_free(x, tau), color="tab:green", label="kink-free $g$")
 axes[1].axhline(0, color="0.6", lw=0.8)

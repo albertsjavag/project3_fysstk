@@ -18,7 +18,7 @@ n_seeds = 10
 weeks = [1, 2, 4, 8, 13, 26, 52]
 taus = [sigma**2 / 2 * w / 52 for w in weeks]
 x_test = np.linspace(-L, L, 401)             # the test grid, used once, here
-i_week, i_year = 0, len(weeks) - 1           # columns for 1 week and 1 year
+i_week, i_year = 0, len(weeks) - 1
 
 with open(RESULTS_DIR / "final_configs.json") as f:
     configs = json.load(f)
@@ -65,7 +65,7 @@ for name, config in configs.items():
         for j, tau in enumerate(taus):
             measures[name][i, j] = error_measures(u_net[j], u_exact[j], x_test, tau)
         validation = np.nanmin(history[:, 2])
-        # The iteration with the lowest validation cost, whose weights were kept: shows whether the budget was enough.
+        # Iteration of the kept weights: shows whether the training budget was enough.
         best_iteration = history[np.nanargmin(history[:, 2]), 0]
         extra[name][i] = r2(u_net, u_exact), validation, timing["train"], best_iteration, timing["steps"]
     configs[name]["n_parameters"] = n_parameters(layers)

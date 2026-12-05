@@ -8,7 +8,7 @@ def explicit_scheme(u_initial, left_boundary, right_boundary, x_min, x_max, dx, 
     x = np.linspace(x_min, x_max, n + 1)
     u = np.array(u_initial(x), dtype=float)   # numpy copy, so we can update it in place
 
-    # One fixed time step for the whole run, so the answer at a time does not depend on which other times we ask for.
+    # One fixed time step per run, so the answer does not depend on which other times are asked for.
     dtau = alpha * dx**2
     target_steps = [round(tau / dtau) for tau in taus]
     for tau, m in zip(taus, target_steps):
