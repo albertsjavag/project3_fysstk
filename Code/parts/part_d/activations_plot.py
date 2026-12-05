@@ -36,6 +36,6 @@ for k, method in enumerate(finished):
 ax.set_yscale("log")
 ax.set_ylim(bottom=lowest / 2)                               # every solid part visible
 ax.set_xticks(np.arange(len(activations)), activations, rotation=30, ha="right")
-ax.set_ylabel("validation cost\n(mean squared residual)")
+ax.set_ylabel("validation cost")
 ax.legend(fontsize=7, loc="upper left")
 save_fig(fig, "activations")

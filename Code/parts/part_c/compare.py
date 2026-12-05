@@ -10,7 +10,7 @@ from src.network import network
 from src.costs import trial_solution, kink_free_trial_solution
 from src.finite_difference import explicit_scheme
 from src.training import load_run
-from src.plotting import save_fig, PAGE
+from src.plotting import save_fig
 
 n_seeds = 5
 weeks = [1, 2, 4, 8, 13, 26, 52]
@@ -155,7 +155,7 @@ for ax, j, label in [(axes[0], i_week, "1 week"), (axes[1], i_year, "1 year")]:
     ax.text(0.03, 0.88, label, transform=ax.transAxes)
 axes[1].set_xlabel(r"$x$ (0 = strike)")
 handles, labels = axes[0].get_legend_handles_labels()            # one entry per method, not one per panel
-fig.legend(handles, labels, fontsize=6, ncol=2, loc="outside lower center")
+fig.legend(handles, labels, fontsize=7, ncol=2, loc="outside lower center")
 save_fig(fig, "methods_error_x")
 
 
@@ -177,7 +177,7 @@ ax.set_xticks(weeks)
 ax.set_xticklabels(["1w", "2w", "1m", "2m", "3m", "6m", "1y"])
 ax.set_xlabel("time to expiry")
 ax.set_ylabel(r"max $|u - u_{exact}|$")
-fig.legend(fontsize=6, ncol=2, loc="outside lower center")
+fig.legend(fontsize=7, ncol=2, loc="outside lower center")
 save_fig(fig, "error_vs_expiry")
 
 
@@ -185,7 +185,8 @@ save_fig(fig, "error_vs_expiry")
 
 weeks_map = np.arange(1, 53)
 taus_map = sigma**2 / 2 * weeks_map / 52
-fig, axes = plt.subplots(2, 3, figsize=(PAGE[0], 4.2), sharex=True, sharey=True)
+# One column wide: the schemes in the left column, the networks in the right, one shared colour scale.
+fig, axes = plt.subplots(3, 2, figsize=(3.4, 4.6), sharex=True, sharey=True)
 panels = []
 for name, (dx, kink_free) in fd_variants.items():
     x, u_fd = run_scheme(dx, kink_free, list(taus_map))
@@ -194,13 +195,15 @@ for name, u in nets.items():
     layers, _, _ = load_run(f"train_{run_names[name]}_seed0")
     error = np.array([np.abs(evaluate(u, layers, tau) - bs_exact(x_test, tau)) for tau in taus_map])
     panels.append((name, x_test, error))
-for ax, (name, x, error) in zip(axes.flat, panels):
-    mesh = ax.pcolormesh(x, weeks_map, np.log10(np.maximum(error, 1e-12)), vmin=-6, vmax=-1, shading="auto")
+for ax, (name, x, error) in zip(axes.T.flat, panels):
+    mesh = ax.pcolormesh(x, weeks_map, np.log10(np.maximum(error, 1e-12)), vmin=-6, vmax=-1, shading="auto",
+                         rasterized=True)
     ax.set_yscale("log")
-    ax.text(0.03, 0.9, name, transform=ax.transAxes, fontsize=8, color="white")
-for ax in axes[1]:
-    ax.set_xlabel(r"$x$")
-for ax in axes[:, 0]:
-    ax.set_ylabel("weeks to expiry")
-fig.colorbar(mesh, ax=axes, label=r"$\log_{10}|u - u_{exact}|$")
+    ax.set_yticks([1, 4, 13, 52], ["1", "4", "13", "52"])
+    ax.minorticks_off()
+    ax.text(0.04, 0.85, name, transform=ax.transAxes, fontsize=7, color="white")
+for ax in axes[-1]:
+    ax.set_xlabel(r"$x$ (0 = strike)")
+fig.supylabel("weeks to expiry", fontsize=9)
+fig.colorbar(mesh, ax=axes, location="bottom", shrink=0.9, label=r"$\log_{10}|u - u_{exact}|$")
 save_fig(fig, "error_maps")
