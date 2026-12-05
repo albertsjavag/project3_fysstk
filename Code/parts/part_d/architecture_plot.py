@@ -12,7 +12,7 @@ labels = {"kink_free": "kink-free trial", "pinn": "PINN"}
 finished = [m for m in labels if (RESULTS_DIR / f"architecture_scan_{m}.npz").exists()]
 
 # One column wide: the two scans stacked, each with its own colour bar on the left.
-fig = plt.figure(figsize=(3.4, 5.6), layout="none")
+fig = plt.figure(figsize=(3.4, 5.1), layout="none")
 for k, method in enumerate(finished):
     stored = np.load(RESULTS_DIR / f"architecture_scan_{method}.npz")
     layers, nodes, learning_rates = stored["layers"], stored["nodes"], stored["learning_rates"]
@@ -60,6 +60,6 @@ for k, method in enumerate(finished):
 
 # Wide side margins: the colour bar label on the far left and the learning-rate axis on the far right are
 # otherwise cut off.
-fig.subplots_adjust(left=0.13, right=0.90, bottom=0.03, top=0.99, hspace=0.08)
+fig.subplots_adjust(left=0.13, right=0.90, bottom=0.02, top=1.0, hspace=-0.04)  # 3D axes carry empty space of their own
 with plt.rc_context({"savefig.bbox": "standard"}):       # the tight box cuts 3D axis labels
     save_fig(fig, "architecture")
