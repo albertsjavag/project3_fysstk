@@ -187,7 +187,7 @@ We can use this expression to find the solution for the ramp initial condition $
     \qquad w=\sqrt{2\tau},
 \label{eq:R(x)}
 \end{align}
-where $\Phi$ and $\varphi$ are the standard normal cumulative distribution function and probability density function, respectively. The ramp has the same jump in its first derivative at $x=0$ as our transformed payoff. We can therefore subtract the ramp from the initial condition and use $R(xx,\tau)$ to account for its evolution analytically. This is the idea behind the kink-free trial function introduced later. 
+where $\Phi$ and $\varphi$ are the standard normal cumulative distribution function and probability density function, respectively. The ramp has the same jump in its first derivative at $x=0$ as our transformed payoff. We can therefore subtract the ramp from the initial condition and use $R(x,\tau)$ to account for its evolution analytically. This is the idea behind the kink-free trial function introduced later. 
 
 
 \subsection{Explicit scheme}
@@ -319,7 +319,19 @@ u_{\mathrm{trial}}(x,s) = g(x,\tau) + (x+L)(L-x)\, s\, N(x,s)
 \label{eq:trial}
 \end{equation}
 
-whats left when the boundary conditions set the net to zero is our initial guess of the solution $g$, which have to satisfy the boundary conditions and starting condition. A natural candidate for the g is a payoff function with a boundary correction, and with kink in $x = 0$. This naive g keeps the kink for all $\tau$, when in reality the solution is smooth. Also, the residuals can not see the kink. 
+whats left when the boundary conditions set the net to zero is our initial guess of the solution $g$, which has to satisfy the boundary conditions and starting condition. A natural candidate for the g is a payoff function with a boundary correction, and with kink in $x = 0$. Writing $u_0(x)=u(x,0)$, this gives
+\begin{equation}
+    g_{\mathrm{naive}}(x,\tau)
+    = u_0(x) + \frac{x+L}{2L} \bigl[u(L,\tau)-u_0(L)\bigr].
+\label{eq:naive_g}
+\end{equation}
+The correction is linear in $x$, vanishes
+at the left boundary, and adjusts the
+right boundary to its prescribed value.
+At $\tau=0$, it vanishes everywhere,
+so the initial condition is also satisfied.
+
+This naive g keeps the kink for all $\tau$, when in reality the solution is smooth. Also, the residuals can not see the kink. 
 
 Alternatively, one can choose a g without the problematic kink at $x = 0$ defined as
 
@@ -328,7 +340,7 @@ g_{\mathrm{kf}}(x,\tau) = R(x,\tau) + u_0(x) - \max(x,0) + \ell(x,\tau)
 \label{eq:kinkfree}
 \end{equation}
 
-where $R$ is defined as \eqref{eq:R(x)}
+where $R$ is given by Eq.~\eqref{eq:R(x)}
 and $\ell$ is a straight line in $x$ which adjusts g hitting all boundary conditions for all time. 
 
 
