@@ -29,10 +29,6 @@ For the 13 weeks and one year contracts, the solution has had time to become smo
 
 The question then is how fine the grid has to be for one-week and four-weeks contracts to also recover this second order convergence. Recall the heat kernel, Eq.~\eqref{eq:heatkernel} from Sec~\ref{sec:analsol}. This is a Gaussian with standard deviation $\sqrt{2\tau}$, which gives the characteristic width over which the kink is smoothed. Using our transformation $\tau=\sigma^2(T-t)/2$, this width becomes $\sqrt{2\tau}=\sigma\sqrt{T-t}$ in $x$. This is also the standard deviation of the log-return over the remaining time to maturity. With $\sigma=0.2$, this width is approximately $0.028$ for one week, i.e. a typical move of about $2.8\%$. We therefore expect the grid spacing to be smaller than this width to resolve the rounded region around the strike. As Figure~\ref{fig:fd_convergence} shows, the one-week and four-week curves recover a slope of $2$ on sufficiently fine grids, but converge more slowly when $\Delta x \gtrsim \sigma\sqrt{T-t}$, as indicated by the dashed lines. On these coarser grids, there are too few points across the rounded region to resolve its shape, so the scheme still notices the kink. 
 
-As explained in Sec~\ref{sec:scheme}, the stable scheme averages neighbouring values, which damps rapid variations in the error. As Figure~\ref{fig:fd_convergence} shows, the one-year error is smaller than the one-week error, despite requiring $52$ times as many steps at the same $\Delta x$ and $\Delta\tau$. This suggests that the smoothing of earlier errors and the smaller truncation errors in the later steps more than compensate for the additional time steps. 
-
-Near expiry, an at-the-money call has a small value, as given by the Black--Scholes formula Eq.~\eqref{eq:bs_formula}, so even a small absolute pricing error can be significant relative to its price. The error profiles in Figure~\ref{fig:fd_profiles} indicate the scheme is least accurate precisely in this region, especially near expiry. This makes the kink particularly relevant for pricing short-dated options near the strike and motivates the kink-free approach which comes in the next section: by treating the kink analytically, we leave a smoother problem for the numerical method to solve. 
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/fd_convergence.png}
@@ -42,3 +38,10 @@ $\Delta x = \sigma \sqrt{T - t} = 0.2\cdot \sqrt{1/52} = 0.028$ for $T -t = 1$ w
 Both x- and y-axis are log-scale.}
 \label{fig:fd_convergence}
 \end{figure}
+
+As explained in Sec~\ref{sec:scheme}, the stable scheme averages neighbouring values, which damps rapid variations in the error. As Figure~\ref{fig:fd_convergence} shows, the one-year error is smaller than the one-week error, despite requiring $52$ times as many steps at the same $\Delta x$ and $\Delta\tau$. This suggests that the smoothing of earlier errors and the smaller truncation errors in the later steps more than compensate for the additional time steps. 
+
+
+
+Near expiry, an at-the-money call has a small value, as given by the Black--Scholes formula Eq.~\eqref{eq:bs_formula}, so even a small absolute pricing error can be significant relative to its price. The error profiles in Figure~\ref{fig:fd_profiles} indicate the scheme is least accurate precisely in this region, especially near expiry. This makes the kink particularly relevant for pricing short-dated options near the strike and motivates the kink-free approach which comes in the next section: by treating the kink analytically, we leave a smoother problem for the numerical method to solve. 
+

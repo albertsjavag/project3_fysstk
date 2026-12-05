@@ -144,8 +144,6 @@ The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Tran
 \end{equation*}
 Notice that the initial condition has a kink at $x=0$, which corresponds to the strike price. Its first derivative jumps from $0$ to the left to $1$ on the right. This makes the region around the strike particularly challenging for our numerical methods near expiry and motivates the modified trial function introduced later (Section~\ref{sec:kinfree}).
 
-~
-
 [[For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$ and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
 Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t)}$ at the right gives 
 \begin{equation*}
@@ -181,9 +179,16 @@ For an initial profile $u_0$, the solution is
     u(x,\tau)=\int_{-\infty}^{\infty}
     G(x-y,\tau)u_0(y)\,dy.
 \end{equation*}
-We will use this expression later to handle the kink in the transformed call payoff. 
+We can use this expression to find the solution for the ramp initial condition $R(x,0)=\max\{x,0\}$. For $\tau>0$, the heat kernel gives
+\begin{align}
+    R(x,\tau) &= \int_0^\infty G(x-y,\tau)y\,dy \nonumber\\
+    &= x\Phi\left(\frac{x}{w}\right)
+      + w\varphi\left(\frac{x}{w}\right),
+    \qquad w=\sqrt{2\tau},
+\label{eq:R(x)}
+\end{align}
+where $\Phi$ and $\varphi$ are the standard normal cumulative distribution function and probability density function, respectively. The ramp has the same jump in its first derivative at $x=0$ as our transformed payoff. We can therefore subtract the ramp from the initial condition and use $R(xx,\tau)$ to account for its evolution analytically. This is the idea behind the kink-free trial function introduced later. 
 
-%$\frac{\partial{S}}{\partial{T}}$
 
 \subsection{Explicit scheme}
 \label{sec:scheme}
@@ -323,7 +328,7 @@ g_{\mathrm{kf}}(x,\tau) = R(x,\tau) + u_0(x) - \max(x,0) + \ell(x,\tau)
 \label{eq:kinkfree}
 \end{equation}
 
-where $R$ is defined as %\ref{R slik definert i BS teori}
+where $R$ is defined as \eqref{eq:R(x)}
 and $\ell$ is a straight line in $x$ which adjusts g hitting all boundary conditions for all time. 
 
 
