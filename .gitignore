@@ -267,9 +267,8 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,linux,visualstudiocode,python,windows
 
+# Temporary work file
 CLAUDE.md 
-LLM_usage.md 
-Code/reusable_code.ipynb
 
 # LaTeX build files
 *.aux
@@ -278,6 +277,5 @@ Code/reusable_code.ipynb
 *.out
 *.synctex.gz
 *Notes.bib
+main.bbl
 report/Overleaf/main.pdf
-
-results
