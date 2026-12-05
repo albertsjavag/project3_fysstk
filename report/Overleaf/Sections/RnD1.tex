@@ -13,8 +13,7 @@ We study the numerical solution of the option with the explicit scheme as discus
 
 In Sec~\ref{sec:scheme} we learned that the kink at $x=0$ would affect the numerical accuracy. Figure~\ref{fig:fd_profiles} validates our theoretical assumptions, especially in the one week before expiry graph, where we can observe sharp spikes in error around $x=0$, for both $\Delta x = 0.1$ and $\Delta x = 0.01$. The error is still visible in the 1 year case, although substantially less than for 1 week. As seen in the theory section, the truncation error is proportional to $u_{xxxx}$ and $u_{\tau \tau}$ whom are large wherever the solution curves the most. In our case that is predominantly for small $\tau$ near the kink, since the whole solution smoothens out for larger and larger $\tau$. Thus, the truncation error also spreads and diminishes as we distance ourself from maturity, just as seen in the figure. 
 
-Another thing we saw in the theory section is that the global error is $\mathcal{O}(\Delta x^2)$ for a sufficiently smooth solution.
-The figure shows precisely this effect. For $\Delta x = 0.01$ the error is around $40\times$ smaller than $\Delta x = 0.1$ on a one week contract, whereas it is around $100\times$ better for a one year contract.
+Another thing we saw in the theory section is that the global error is $\mathcal{O}(\Delta x^2)$ for a sufficiently smooth solution, which means that we would have $100\times$ smaller error for $10\times$ finer grid. The figure shows precisely this effect. For $\Delta x = 0.01$ the error is around $40\times$ smaller than $\Delta x = 0.1$ on a one week contract, whereas it is around $100\times$ better for a one year contract. So, although it is hard to see that in figure~\ref{fig:exact_solution}, these results actually show that it goes from not smooth enough to sufficiently smooth. 
 
 \begin{figure}[htbp]
 \centering
@@ -28,11 +27,15 @@ The figure shows precisely this effect. For $\Delta x = 0.01$ the error is aroun
 ~
 
 In Figure~\ref{fig:fd_convergence} we investigate how the 
-scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks to maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. The error scales with a slope of $2$ (like $\sin(\pi x)$) for all curves on fine grids, and for 13- and 52-weeks on all grids.
+scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks from maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. The error scales with a slope of $2$ for all curves on fine grids, and for 13- and 52-weeks on all grids.
 
-For the one year contract, the solution has had time to become smooth, and we recover the second-order convergence predicted by the theory, just as in the sin test. This supports that the scheme is implemented correctly and gives us a reference for understanding the behavior closer to maturity. 
+For the 13 weeks and one year contracts, the solution has had time to become smooth, and we recover the second-order convergence, exactly as predicted by the theory Sec~\ref{sec:scheme}, and as in the sin test Sec\ref{sec:testing}. This supports that the scheme is implemented correctly and gives us a reference for understanding the behavior closer to maturity. 
 
-On rougher grids the scheme notice the kink more, as the grid is too rough to see a smooth curve, hence the error falls slower there. The error diminishes for all grids but for $\Delta x \geq\sigma \sqrt{T - t}$, the error diminishes slower than $\Delta x^2$. We see that after the blue dashed line, the 1 week error continues to grow for increased $\Delta x$ but in a diminishing manner. Same goes for the 4 week contract, which grows slower after the orange dashed line.
+The question then is how fine the grid has to be to recover this second order convergence. Recall the heat kernel~\ref{eq:heatkernel} from Sec~\ref{sec:analsol}
+
+The heat equation smooths the kink over a characteristic width $\sqrt{2\tau}=\sigma\sqrt{T-t}$ in $x$. This is also the standard deviation og the log-return over the remaining time to maturity. With $\sigma=0.2$, this width is approximately. 
+
+[[On rougher grids the scheme notice the kink more, as the grid is too rough to see a smooth curve, hence the error falls slower there. The error diminishes for all grids but for $\Delta x \geq\sigma \sqrt{T - t}$, the error diminishes slower than $\Delta x^2$. We see that after the blue dashed line, the 1 week error continues to grow for increased $\Delta x$ but in a diminishing manner. Same goes for the 4 week contract, which grows slower after the orange dashed line.]]
 
 \begin{figure}[htbp]
 \centering
