@@ -6,12 +6,12 @@ Figure~\ref{fig:architecture} shows our search for the lowest validation cost fo
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/architecture.png}
-\caption{Layers $\times$ nodes per layer $\times$ learning rates ($\log_{10}$). The color bar shows shows validation cost, averaging over three seed. The red circle marks the minimum.}
+\caption{Layers $\times$ nodes per layer $\times$ learning rates ($\log_{10}$). The color bar shows validation cost, averaging over three seed. The top panel shows the kink- free trial network, and bottom panel shows PINN. The red circle marks the minimum.}
 \label{fig:architecture}
 \end{figure}
 
 
-For PINN (right panel) the optimum is found at $3$ layers with $50$ nodes per layer. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return for lowering the learning rate slows significantly down. The cost only falls with around a factor of $1.6$ from $0.01$ to $0.003$
+For PINN (bottom panel) the optimum is found at $3$ layers with $50$ nodes per layer. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return for lowering the learning rate slows significantly down. The cost only falls with around a factor of $1.6$ from $0.01$ to $0.003$
 We are already using $20\,000$ training steps, and lowering the learning rate would demand extra steps, which has a cost. Note that three other configurations lie within the standard deviation of our best measure, so the margins are small, and concluding at one optimal configuration is not reasonable.
 
 For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. Similar to lowering the learning rate for the PINN network, adding more nodes than 50 does not return meaningful value compared to the added computational cost. Going from $10$ to $30$ nodes results in a $33\%$ decrease in cost for $3.5\times$ extra time, while going from $30$ to $50$, only give $14\%$ decrease for $1.4\times$ extra time. Hence, we use $50$ nodes for the rest of the tuning. 
