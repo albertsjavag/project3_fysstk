@@ -102,4 +102,4 @@ The 26 tests check the Black–Scholes price, the change of variables, the exact
 order-two convergence of the scheme on sin(πx), the kink-free trial function, the autodiff
 derivatives, the trial network on sin(πx) and the seeds.
 
-The use of LLMs is declared in `LLM_usage.md`.
+The use of LLMs is declared in `LLM_usage.md` and in the appendix of the report.
