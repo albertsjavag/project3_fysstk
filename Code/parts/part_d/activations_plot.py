@@ -11,7 +11,7 @@ methods = {"kink_free": ("kink-free trial", "tab:green"), "pinn": ("PINN", "tab:
 finished = [m for m in methods if (RESULTS_DIR / f"activation_scan_{m}.npz").exists()]
 width = 0.8 / len(finished)
 
-fig, ax = plt.subplots(figsize=(3.4, 2.6))
+fig, ax = plt.subplots(figsize=(3.2, 2.6))
 lowest = np.inf
 for k, method in enumerate(finished):
     label, color = methods[method]

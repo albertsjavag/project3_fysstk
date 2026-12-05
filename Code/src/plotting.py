@@ -2,7 +2,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 FIG_DIR = Path(__file__).resolve().parent.parent / "figures"
-COLUMN = (3.4, 2.4)  
+COLUMN = (3.2, 2.4)  # plus the 0.1 in white margin on each side: about 3.4 in, the column width  
 PAGE = (7.0, 2.6)   
 
 plt.rcParams.update({
@@ -11,7 +11,7 @@ plt.rcParams.update({
     "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 7.5,
     "xtick.labelsize": 8, "ytick.labelsize": 8,
     "lines.linewidth": 1.2, "lines.markersize": 3.5,
-    "savefig.bbox": "tight", "savefig.pad_inches": 0.02,  # keeps a column figure at about 3.4 in
+    "savefig.bbox": "tight",
 })
 
 

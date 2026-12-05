@@ -141,7 +141,7 @@ for name, u in nets.items():
 
 # --- Figure 1: error against x at 1 week and 1 year ---
 
-fig, axes = plt.subplots(2, 1, figsize=(3.4, 3.8), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(3.2, 3.8), sharex=True)
 for ax, j, label in [(axes[0], i_week, "1 week"), (axes[1], i_year, "1 year")]:
     # Only the coarse scheme here, to keep the panels readable; the other variants are in error_vs_expiry and the table.
     x, u_fd = fd_solutions["scheme 1/10"]
@@ -161,7 +161,7 @@ save_fig(fig, "methods_error_x")
 
 # --- Figure 2: max error against time to expiry ---
 
-fig, ax = plt.subplots(figsize=(3.4, 3.2))
+fig, ax = plt.subplots(figsize=(3.2, 3.2))
 for name in order:
     m = max_errors[name]
     if name in fd_variants:
@@ -186,7 +186,7 @@ save_fig(fig, "error_vs_expiry")
 weeks_map = np.arange(1, 53)
 taus_map = sigma**2 / 2 * weeks_map / 52
 # One column wide: the schemes in the left column, the networks in the right, one shared colour scale.
-fig, axes = plt.subplots(3, 2, figsize=(3.4, 4.6), sharex=True, sharey=True)
+fig, axes = plt.subplots(3, 2, figsize=(3.2, 4.6), sharex=True, sharey=True)
 panels = []
 for name, (dx, kink_free) in fd_variants.items():
     x, u_fd = run_scheme(dx, kink_free, list(taus_map))

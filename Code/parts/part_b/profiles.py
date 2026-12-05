@@ -36,7 +36,7 @@ for dx, (x, u_fd) in runs.items():
         print(f"{labels[i]}, dx = {dx}: max |u_fd - u_exact| = {error[j]:.2e} at x = {x[j]:+.2f}, "
               f"max price error = {C_error[j_C]:.2f} at S = {K * np.exp(x[j_C]):.0f}")
 
-fig, axes = plt.subplots(2, 1, figsize=(3.4, 3.6), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(3.2, 3.6), sharex=True)
 
 for i, ax in enumerate(axes):
     for dx, (x, u_fd) in runs.items():

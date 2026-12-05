@@ -141,7 +141,7 @@ for name, (u, run) in part_c.items():
         layers, _, _ = load_run(run.format(i))
         max_part_c[name][i] = [np.abs(evaluate(u, layers, tau) - bs_exact(x_test, tau)).max() for tau in taus]
 
-fig, ax = plt.subplots(figsize=(3.4, 2.8))
+fig, ax = plt.subplots(figsize=(3.2, 2.8))
 for name, ls in [("scheme 1/10", "--"), ("kink-free scheme 1/10", ":")]:      # the scheme as reference, no seeds
     ax.plot(weeks, measures[name][0, :, 0], ls, color="0.35", label=name)
 for name, color in [("kink_free", "tab:green"), ("pinn", "tab:blue")]:

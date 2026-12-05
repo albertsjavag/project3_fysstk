@@ -35,7 +35,7 @@ tau = sigma**2 / 2 * t1
 x = np.linspace(-0.15, 0.15, 601)
 u_exact = bs_exact(x, tau)
 
-fig, axes = plt.subplots(2, 1, figsize=(3.4, 3.8), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(3.2, 3.8), sharex=True)
 # The two g's themselves, so each curve below is the exact solution minus the curve of the same colour here.
 axes[0].plot(x, u_exact, color="tab:blue", label="exact, 1 week")
 axes[0].plot(x, g_naive(x, tau), color="tab:red", ls="--", label="naive $g$ (kink)")

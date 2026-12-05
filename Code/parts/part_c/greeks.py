@@ -94,7 +94,7 @@ for name in ["scheme 1/10", "scheme 1/100", "naive trial", "kink-free trial", "P
 
 # --- Figure: Delta and Gamma against S, seed 0 for the networks ---
 
-fig, axes = plt.subplots(2, 1, figsize=(3.4, 3.8), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(3.2, 3.8), sharex=True)
 axes[0].plot(S, delta_exact, color="0.75", lw=3, label="exact")
 axes[1].plot(S, gamma_exact, color="0.75", lw=3)
 S_grid, delta, gamma = scheme_results["scheme 1/10"]
