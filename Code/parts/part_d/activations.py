@@ -1,3 +1,14 @@
+"""
+Activation scan for the kink-free trial network and the PINN, three seeds. Saves the results;
+activations_plot.py makes the figure.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 2 - Snippet
+Role: We wrote it from our project 2 script activation_depth.py and chose the activations to test. Claude
+gave us the loop over activations and seeds, which reads the best architecture from the architecture scan.
+"""
 
 from src.training import train_config, RESULTS_DIR
 

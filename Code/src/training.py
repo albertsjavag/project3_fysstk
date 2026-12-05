@@ -1,3 +1,16 @@
+"""
+Training with validation, collocation and validation points, saving and loading runs, and the grid
+search.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We wrote the functions that draw the collocation and validation points, and decided on the three point
+sets (collocation, validation, test). Claude adapted train from adam_minimise in the week 42 notebook, using
+our own optimiser_step, and wrote saving and loading, kink_points, train_config and grid_search.
+"""
+
 import time
 from pathlib import Path
 

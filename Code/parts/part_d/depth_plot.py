@@ -1,5 +1,15 @@
-# Validation cost against depth for the kink-free trial network: one dot per seed and a line through the means,
-# so both the trend (the mean levels off) and the spread between seeds (it grows with depth) can be seen.
+"""
+Validation cost against depth for the kink-free trial network: one dot per seed and a line through the means,
+so both the trend (the mean levels off) and the spread between seeds (it grows with depth) can be seen.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 1 - Debugging
+Role: Written by us: the depth scan for the kink-free network and its figure. Claude only set the activation
+to the one we chose.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 

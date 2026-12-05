@@ -1,3 +1,15 @@
+"""
+The scheme with two right boundary conditions and three cut-offs L: prints the largest price error and
+where it occurs.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We chose the two right boundary conditions and the cut-offs L to compare, and used the result to fix L
+= 1 and condition (b). Claude wrote the script, which prints the largest price error and where it occurs.
+"""
+
 import numpy as np
 
 from src.problems import K, k, alpha, t1, t2, to_heat_variables, u_to_price, bs_initial, bs_exact

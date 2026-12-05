@@ -1,3 +1,15 @@
+"""
+Number and placement (uniform or near the kink) of the collocation points for the kink-free trial
+network and the PINN, three seeds. Saves the results; collocation_plot.py makes the figure.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: The question (more points near the kink) and the figure of the points were ours. Claude wrote the
+scan, following our activations.py, and the plot.
+"""
+
 import numpy as np
 
 from src.training import train_config, RESULTS_DIR

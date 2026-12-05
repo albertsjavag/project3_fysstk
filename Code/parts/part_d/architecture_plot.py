@@ -1,5 +1,15 @@
-# 3D scatter of the architecture scan, adapted from the example report's grid-search figure (D. Haas,
-# FYS-STK4155 project 3, GridSearch.py). Reads what architecture.py saved; draws one panel per finished scan.
+"""
+3D scatter of the architecture scan, adapted from the example report's grid-search figure (D. Haas,
+FYS-STK4155 project 3, GridSearch.py). Reads what architecture.py saved; draws one panel per finished scan.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: Claude adapted it from GridSearch_FFNN_reg in the example report's code. After a first run we widened
+the grid to 1–5 layers and learning rates from 3e-3 to 1e-1. Claude made the 3D plot and the printout of the
+best configurations, and set the script to run both networks.
+"""
 
 import numpy as np
 import matplotlib.pyplot as plt

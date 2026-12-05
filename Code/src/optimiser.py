@@ -1,7 +1,14 @@
 """
-Optimisers from project 1 (src/optimiser.py), copied unchanged. They update one
-parameter array at a time, so the network calls optimiser_step once for every W
-and every b, each with its own state.
+Plain gradient descent, momentum, RMSprop and Adam from project 1. They update one parameter array at a
+time, so optimiser_step is called once for every W and every b, each with its own state.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 0 - None
+Role: Our own code from project 1 (plain gradient descent, momentum, RMSprop and Adam). Claude changed
+np.sqrt to jnp.sqrt so it runs under jax.jit, and added parentheses around g * g in Adam so it rounds
+exactly as before.
 """
 
 import numpy as np

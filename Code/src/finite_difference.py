@@ -1,3 +1,16 @@
+"""
+The explicit scheme for u_tau = u_xx (forward Euler in time, central differences in space), with the
+initial and boundary conditions as input.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We started from fd_diffusion in the week 42 notebook; the update line is unchanged. We decided to keep
+α fixed on all grids. Claude rewrote it to take the initial and boundary conditions as input and added the
+checks of the stability limit and the requested times. We checked it against the exact solutions.
+"""
+
 import numpy as np
 
 

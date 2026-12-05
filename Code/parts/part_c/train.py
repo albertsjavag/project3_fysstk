@@ -1,3 +1,15 @@
+"""
+Trains the naive and the kink-free trial networks and the PINN over five seeds and saves them to
+results/.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 4 - Substantial
+Role: We chose the three networks, the number of iterations and five seeds. Claude wrote the training over
+seeds and the saving to results/.
+"""
+
 import numpy as np
 import jax
 

@@ -1,5 +1,16 @@
-# Grid search over layers x nodes x learning rate, adapted from the example report's code (D. Haas,
-# FYS-STK4155 project 3, GridSearch.py). Saves the results; architecture_plot.py makes the figure.
+"""
+Grid search over layers x nodes x learning rate, adapted from the example report's code (D. Haas,
+FYS-STK4155 project 3, GridSearch.py). Saves the results; architecture_plot.py makes the figure.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: Claude adapted it from GridSearch_FFNN_reg in the example report's code. After a first run we widened
+the grid to 1–5 layers and learning rates from 3e-3 to 1e-1. Claude made the 3D plot and the printout of the
+best configurations, and set the script to run both networks.
+"""
+
 import numpy as np
 
 from src.training import grid_search, RESULTS_DIR

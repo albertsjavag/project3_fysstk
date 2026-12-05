@@ -1,3 +1,15 @@
+"""
+Plain gradient descent, momentum, RMSprop and Adam for the kink-free trial network, each over its own
+learning rates, three seeds. Prints each optimizer at its best learning rate.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: Claude wrote it, following our activations.py. After the first run we saw that the best rates lay at
+the edge of the grids, and Claude widened them.
+"""
+
 import numpy as np
 
 from src.training import train_config, RESULTS_DIR

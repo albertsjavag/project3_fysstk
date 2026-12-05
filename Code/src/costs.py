@@ -1,3 +1,17 @@
+"""
+Derivatives by automatic differentiation, the trial solutions (naive and kink-free), the residual
+u_tau - u_xx, and the trial and PINN costs.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We wrote the first versions of trial_solution, residual, hard_cost and pinn_cost from the week 42
+notebook, and copied d_dxk from the week 43 notebook. Claude fixed and completed them, and wrote the kink-
+free trial function and pinn_terms. We checked that the trial functions satisfy the conditions for untrained
+weights.
+"""
+
 import jax
 jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp

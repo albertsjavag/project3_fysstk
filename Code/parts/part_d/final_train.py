@@ -1,3 +1,14 @@
+"""
+Trains the final configurations and two controls over ten seeds and saves them to results/.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We chose the final configurations from our scans and the two controls (ReLU and the naive network).
+Claude wrote the script that trains them over ten seeds.
+"""
+
 import json
 
 from src.training import train_config, RESULTS_DIR

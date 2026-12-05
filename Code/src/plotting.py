@@ -1,3 +1,14 @@
+"""
+Common figure settings and save_fig.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 1 - Debugging
+Role: Our own code from project 2 (figure settings and save_fig). Claude made the column figures narrower so
+the fonts keep their size in the report.
+"""
+
 from pathlib import Path
 import matplotlib.pyplot as plt
 

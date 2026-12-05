@@ -1,3 +1,14 @@
+"""
+The loss-weight scan: the cost terms of the PINN against the weight. Figure: loss_weights.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 2 - Snippet
+Role: We wrote both scripts from Claude's recipe, with some code lines given as snippets, following the
+loss-weight study in the week 43 notebook: the PINN at five weights, the three cost terms and the figure.
+Claude fixed the file names.
+"""
 
 import numpy as np
 import matplotlib.pyplot as plt

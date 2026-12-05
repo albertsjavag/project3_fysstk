@@ -10,7 +10,7 @@ We have read, tested and understood all the code we hand in.
 
 **Planning and setup:** Claude explained the heat equation, PINNs and Black–Scholes to us and helped
 us plan the experiments. Claude also set up the repository structure, `requirements.txt`, the README
-and this table.
+and this table, and copied each row into the docstring at the top of the file it describes.
 
 **Figures and comments:** Claude adjusted all figures to the column width and font sizes of the
 report, and removed comments that only repeated the code. The computations and printed numbers are

@@ -1,3 +1,14 @@
+"""
+Error of the scheme against x for sin(πx) and Black–Scholes. Figure: fd_profiles.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 2 - Snippet
+Role: We wrote the script (both test cases, the scheme runs, the errors and the plot) from Claude's plan
+with variable names and loop headers. Claude fixed bugs and set common axis limits.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 

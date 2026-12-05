@@ -1,3 +1,16 @@
+"""
+Unit tests (pytest): the Black–Scholes price, the change of variables, the exact solutions, the scheme,
+the kink-free trial function, autodiff, the trial network on sin(πx), and the training code.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 4 - Substantial
+Role: Claude wrote the 26 tests. Most of them are checks we had run by hand: the price at S = K, the change
+of variables both ways, convergence of the scheme on sin(πx) and the trial network on sin(πx). Claude added
+tests of the training code (saving and loading, seeds, kink_points, grid_search). All of them pass.
+"""
+
 import numpy as np
 import pytest
 

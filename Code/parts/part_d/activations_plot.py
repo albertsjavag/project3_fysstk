@@ -1,6 +1,15 @@
-# Bar chart of the activation scan: validation cost for each activation, mean over seeds with a band of ± one
-# standard deviation. ReLU is hatched: its low validation cost cannot be trusted, because autodiff does not see
-# the kinks of a ReLU network (the second derivative of a kink is a delta, which autodiff returns as zero).
+"""
+Bar chart of the activation scan: validation cost for each activation, mean over seeds with a band of ± one
+standard deviation. ReLU is hatched: its low validation cost cannot be trusted, because autodiff does not see
+the kinks of a ReLU network (the second derivative of a kink is a delta, which autodiff returns as zero).
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 4 - Substantial
+Role: Claude wrote it from our scan results. We decided to show ReLU hatched, as unreliable.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 

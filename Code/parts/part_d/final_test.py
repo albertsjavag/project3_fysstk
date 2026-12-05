@@ -1,3 +1,15 @@
+"""
+The one-time evaluation of the final networks against the exact solution on the test grid.
+Figure: tuning_vs_expiry.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: Claude wrote it from our compare.py. We decided to use the test grid only once, here. It gives mean ±
+std over seeds and the figure before and after tuning.
+"""
+
 import json
 import time
 

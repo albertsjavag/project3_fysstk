@@ -1,3 +1,15 @@
+"""
+What the network must learn with the naive and the kink-free g near the strike, and the error of each
+g alone. Figure: kink_decomposition.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 4 - Substantial
+Role: Written by Claude after we discussed why the naive network fails at the strike. It shows what the
+network must learn with each choice of g, and we use it to explain the results in Part B.
+"""
+
 import numpy as np
 import jax
 import jax.numpy as jnp

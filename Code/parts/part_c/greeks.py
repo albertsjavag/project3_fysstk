@@ -1,3 +1,16 @@
+"""
+Delta and Gamma one week before expiry: the networks and the scheme against the exact values.
+Figure: greeks.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We chose to compare Delta and Gamma one week before expiry and wrote the imports and setup from
+Claude's recipe. Claude gave us net_greeks (autodiff with jax.grad) and wrote the exact and finite-
+difference Greeks, the table and the figure. We checked the exact Delta and Gamma at S = K.
+"""
+
 import numpy as np
 import jax
 import jax.numpy as jnp

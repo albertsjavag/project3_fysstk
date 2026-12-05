@@ -1,9 +1,15 @@
 """
-The feed-forward network N(x, t; theta) in JAX: initialization of the weights
-from a seed, the forward pass and the activation functions. The derivatives
-u_t and u_xx of a network-based solution by automatic differentiation, and the
-residual u_t - u_xx at a set of points.
+The feed-forward network in JAX: weights initialized from a seed, the forward pass, the activation
+functions and the number of parameters.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 1 - Debugging
+Role: We copied create_layers, network and the activations from the week 43 lecture notebook, removed its
+fixed seed, and wrote n_parameters. Claude fixed the loop in n_parameters.
 """
+
 import numpy as np
 import jax
 jax.config.update("jax_enable_x64", True)

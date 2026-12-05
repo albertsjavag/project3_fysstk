@@ -1,3 +1,18 @@
+"""
+Parameters, the seed, the Black–Scholes formula, the change of variables to heat form and back, the
+initial and boundary conditions, and the exact solutions.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 2 - Snippet
+Role: We wrote black_scholes_call, the change of variables to heat form and back, and the initial and
+boundary conditions, and chose the parameters. Claude fixed two bugs (u_to_price and bs_initial), rewrote
+the conditions with jnp so the networks can use them, turned on double precision, added ramp_heat, the
+evaluation times and α, and wrote bs_right_boundary and bs_exact (level 3 for these two), which we checked
+against the payoff and the corner value.
+"""
+
 import numpy as np
 import jax
 jax.config.update("jax_enable_x64", True)   # must come before any JAX array is made, or jnp gives float32

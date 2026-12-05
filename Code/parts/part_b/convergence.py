@@ -1,3 +1,15 @@
+"""
+Max error of the scheme against Δx. Figure: fd_convergence.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We wrote the setup, the loops over Δx and times, and the plot calls. Claude completed the error lines,
+the printed slopes, the slope-2 reference line and the kink-width markers, and changed the grids to Δx from
+1/10 to 1/100 on our request.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 

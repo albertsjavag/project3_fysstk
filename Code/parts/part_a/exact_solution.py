@@ -1,7 +1,13 @@
 """
-Part a: the exact solution. The Black-Scholes value against stock price for
-several times to expiry, showing how the kink of the payoff is smoothed out.
+The exact Black–Scholes price over stock price and time to expiry, as a surface.
 Figure: exact_solution.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We wrote the grid over the domain and the price calculation with black_scholes_call. Claude fixed a
+syntax error and the loop over S, and made the surface plot.
 """
 
 import numpy as np

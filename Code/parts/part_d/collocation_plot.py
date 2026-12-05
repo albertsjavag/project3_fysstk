@@ -1,5 +1,15 @@
-# The collocation study: prints the scan saved by collocation.py, and draws where the points are placed with
-# the kink placement (kink_points in src/training.py): half uniform, half close to the kink.
+"""
+The collocation study: prints the scan saved by collocation.py, and draws where the points are placed with
+the kink placement (kink_points in src/training.py): half uniform, half close to the kink.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: The question (more points near the kink) and the figure of the points were ours. Claude wrote the
+scan, following our activations.py, and the plot.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 

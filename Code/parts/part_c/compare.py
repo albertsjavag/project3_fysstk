@@ -1,3 +1,17 @@
+"""
+Errors of all methods at one week and one year, over x and time, and between grid points.
+Figures: methods_error_x.png, error_vs_expiry.png, error_maps.png.
+
+LLM-assisted
+------------
+Tool: Claude Opus 5.5 (Anthropic, November–December 2026)
+Level: 3 - Skeleton
+Role: We wrote the script from a detailed recipe from Claude, with variable names and loop headers. We chose
+to include the kink-free scheme for a fair comparison. Claude fixed and completed it: the network
+definitions, the RMSE and price errors, the scheme's error block, the price at S = 103.7 between grid
+points, the printed tables and the three figures.
+"""
+
 import time
 import numpy as np
 import jax.numpy as jnp
