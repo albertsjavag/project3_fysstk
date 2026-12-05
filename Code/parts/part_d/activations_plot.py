@@ -27,7 +27,7 @@ for k, method in enumerate(finished):
     lowest = min(lowest, low.min())
     bars = ax.bar(positions, low, width, color=color, label=label)                       # solid up to mean - std
     ax.bar(positions, mean + std - low, width, bottom=low, color=color, alpha=0.35)      # band mean ± std
-    ax.hlines(mean, positions - width / 2, positions + width / 2, color=color, linewidth=1.5)  # the mean itself
+    ax.hlines(mean, positions - width / 2, positions + width / 2, color=color, linewidth=1.5)
     relu = activations.index("relu")
     bars[relu].set_facecolor("white")
     bars[relu].set_edgecolor(color)

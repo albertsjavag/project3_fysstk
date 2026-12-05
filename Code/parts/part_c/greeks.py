@@ -15,7 +15,7 @@ from src.finite_difference import explicit_scheme
 n_seeds = 5
 time_to_expiry = t1                       # one week, where Gamma is sharpest
 tau = sigma**2 / 2 * time_to_expiry
-S = np.linspace(80, 120, 201)             # zoom in around the strike
+S = np.linspace(80, 120, 201)
 
 nets = {
     "naive trial": lambda layers, X: trial_solution(layers, X, bs_initial, bs_right_boundary, -L, L, tau_max),
@@ -36,7 +36,7 @@ def exact_greeks(S, time_to_expiry):
 
 
 def net_greeks(u, layers, S, tau):
-    def price(S_one):                                       # the price C for one stock price
+    def price(S_one):
         x = jnp.log(S_one / K)
         X = jnp.array([[x, tau / tau_max]])
         u_value = u(layers, X)[0]
@@ -54,7 +54,7 @@ def scheme_greeks(dx):
     C_x = np.gradient(C, x)
     C_xx = np.gradient(C_x, x)
     S_grid = K * np.exp(x)
-    inside = (S_grid >= S[0]) & (S_grid <= S[-1])           # only the grid points in the plotted range
+    inside = (S_grid >= S[0]) & (S_grid <= S[-1])
     return S_grid[inside], (C_x / S_grid)[inside], ((C_xx - C_x) / S_grid**2)[inside]
 
 
@@ -82,7 +82,6 @@ for name, dx in schemes.items():
     delta_errors[name] = [np.abs(delta - delta_ref).max()]
     gamma_errors[name] = [np.abs(gamma - gamma_ref).max()]
 
-# --- Printed results ---
 
 i_strike = np.argmin(np.abs(S - K))
 print(f"Greeks one week before expiry, S in [{S[0]:.0f}, {S[-1]:.0f}]; exact at S = K: "

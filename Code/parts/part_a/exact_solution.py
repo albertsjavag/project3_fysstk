@@ -16,7 +16,7 @@ S_domain = (K * np.exp(-L), K * np.exp(L))
 S = np.linspace(60, 160, 401)
 time_to_expiry = np.linspace(0, T, 101)
 S_grid, time_grid = np.meshgrid(S, time_to_expiry)
-C_grid = black_scholes_call(S_grid, time_grid)   # the function takes the whole grid at once
+C_grid = black_scholes_call(S_grid, time_grid)
 
 print(f"Strike K = {K:g}, expiry T = {T:g} year, domain S in [{S_domain[0]:.1f}, {S_domain[1]:.1f}]")
 print(f"Price at S = K today (T - t = {T:g}): {float(black_scholes_call(K, T)):.4f}")

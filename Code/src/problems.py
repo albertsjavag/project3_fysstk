@@ -5,7 +5,7 @@ import jax.numpy as jnp
 from jax.scipy.stats import norm as jnorm
 from scipy.stats import norm
 
-SEED = 2026  # base seed
+SEED = 2026
 
 K = 100.0      # strike
 r = 0.05       # risk-free rate
