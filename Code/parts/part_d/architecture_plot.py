@@ -6,12 +6,13 @@ import matplotlib.pyplot as plt
 
 from src.network import create_layers, n_parameters
 from src.training import RESULTS_DIR
-from src.plotting import save_fig, PAGE
+from src.plotting import save_fig
 
 labels = {"kink_free": "kink-free trial", "pinn": "PINN"}
 finished = [m for m in labels if (RESULTS_DIR / f"architecture_scan_{m}.npz").exists()]
 
-fig = plt.figure(figsize=(PAGE[0], 3.3), layout="none")
+# One column wide: the two scans stacked, each with its own colour bar on the left.
+fig = plt.figure(figsize=(3.4, 5.6), layout="none")
 for k, method in enumerate(finished):
     stored = np.load(RESULTS_DIR / f"architecture_scan_{method}.npz")
     layers, nodes, learning_rates = stored["layers"], stored["nodes"], stored["learning_rates"]
@@ -40,25 +41,25 @@ for k, method in enumerate(finished):
               f"validation {mean[i, j, l]:.2e} ± {std[i, j, l]:.0e}")
 
     # One dot per configuration, coloured by log10 of the mean validation cost; the best one ringed in red.
-    ax = fig.add_subplot(1, len(finished), k + 1, projection="3d")
+    ax = fig.add_subplot(len(finished), 1, k + 1, projection="3d")
     L, N, R = np.meshgrid(layers, nodes, np.log10(learning_rates), indexing="ij")
     # depthshade=False: otherwise points further back are faded, and the colour no longer shows only the cost.
-    dots = ax.scatter(L.ravel(), N.ravel(), R.ravel(), c=np.log10(mean).ravel(), cmap="magma", s=40, depthshade=False)
-    ax.scatter(layers[a], nodes[b], np.log10(learning_rates[c]), s=110, facecolors="none", edgecolors="red")
-    ax.set_xlabel("layers", labelpad=-2)
-    ax.set_ylabel("nodes per layer", labelpad=-2)
-    ax.set_zlabel(r"$\log_{10}$ learning rate", labelpad=-2)
+    dots = ax.scatter(L.ravel(), N.ravel(), R.ravel(), c=np.log10(mean).ravel(), cmap="magma", s=18, depthshade=False)
+    ax.scatter(layers[a], nodes[b], np.log10(learning_rates[c]), s=60, facecolors="none", edgecolors="red", linewidths=1.2)
+    ax.set_xlabel("layers", labelpad=-6)
+    ax.set_ylabel("nodes", labelpad=-6)
+    ax.set_zlabel(r"$\log_{10}$ learning rate", labelpad=-4)
     ax.set_xticks(layers)
     ax.set_yticks(nodes)
     ax.set_zticks(np.log10(learning_rates))
-    ax.set_zticklabels([f"{v:.1f}" for v in np.log10(learning_rates)])
-    ax.tick_params(pad=0)
+    ax.set_zticklabels([f"{v:.1f}".replace("-", "\u2212") for v in np.log10(learning_rates)])
+    ax.tick_params(pad=-2)
     ax.text2D(0.02, 0.95, labels[method], transform=ax.transAxes)
-    colorbar = fig.colorbar(dots, ax=ax, location="left", pad=0.02, shrink=0.6)
-    colorbar.set_label(r"$\log_{10}$ validation cost (mean squared residual)", fontsize=7)
+    colorbar = fig.colorbar(dots, ax=ax, location="left", pad=0.0, shrink=0.65)
+    colorbar.set_label(r"$\log_{10}$ validation cost")
 
 # Wide side margins: the colour bar label on the far left and the learning-rate axis on the far right are
 # otherwise cut off.
-fig.subplots_adjust(left=0.10, right=0.92, bottom=0.06, top=0.98, wspace=0.45)
+fig.subplots_adjust(left=0.13, right=0.90, bottom=0.03, top=0.99, hspace=0.08)
 with plt.rc_context({"savefig.bbox": "standard"}):       # the tight box cuts 3D axis labels
     save_fig(fig, "architecture")
