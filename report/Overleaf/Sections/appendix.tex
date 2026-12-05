@@ -1,0 +1,29 @@
+\subsection{Choosing $x \in [-L, L]$}
+
+At the right boundary we ran with  $C \approx S$ (method a) and $C \approx S - K e^{-r(T -t)}$ (method b). The boundary for (a) gives the biggest price error in the right boundary, and the errors are exactly $Ke^{-r(T - t)}$. The second method gets the biggest error at strike, so the boundary does not contribute. Our conclusion is that $L=0.5$ is to short and $L = 1.5$ does not improve our results. 
+Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61$) with one year to expiry, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. 
+
+\begin{table}[htbp]
+\caption{Largest price error of the scheme ($\Delta x = 0.01$) for each cut-off $L$ and right boundary, and where it lies.
+Boundary (a): $C \approx S$; (b): $C \approx S - Ke^{-r(T-t)}$.}
+\label{tab:boundaries}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+$L$, boundary & 1 week & 1 year & Largest error at \\
+\hline
+1.0, (a) & 99.9  & 95.1  & right edge ($S = 272$) \\
+0.5, (b) & 0.017 & 0.064 & strike / left edge ($S = 61$) \\
+1.0, (b) & 0.017 & 0.002 & strike ($S = 100$) \\
+1.5, (b) & 0.017 & 0.002 & strike ($S = 100$) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{JAX approximated GELU}
+
+The GELU approximation used by JAX is given by the following formula~\cite{jaxgelu}
+\begin{equation}
+    \operatorname{GELU}(z) \approx \frac{z}{2}
+    \Big( 1 + \operatorname{tanh}\Big[ \sqrt{\frac{2}{\pi}}(z + 0.044715z^3)\Big]\Big)
+    \label{eq:gelu_approx}
+\end{equation}

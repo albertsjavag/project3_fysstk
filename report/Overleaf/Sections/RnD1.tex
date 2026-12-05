@@ -1,4 +1,5 @@
 \subsection{The scheme}
+\label{sec:RnD1}
 
 First, to gain some visual understanding of the problem, we plot the 3D-surface of the closed form solution of the call option. The edges $T - t= 0$ and $T -t = 1$ is marked in red, clearly showing how the solution evolves from the initial kink at $S = K$ to a smooth solution.
 
@@ -9,32 +10,30 @@ First, to gain some visual understanding of the problem, we plot the 3D-surface 
 \label{fig:exact_solution}
 \end{figure}
 
-We study the numerical solution of the option with the explicit scheme as discussed in Sec~\ref{sec:theory}. Figure~\ref{fig:fd_profiles} show the absolute error between the scheme and the exact solution for partitions $\Delta x = 0.1$ and $=0.01$, focusing 1 week to maturity and 1 year. Both $\Delta x = 0.1$ and $0.01$ have a fixed $\alpha = \Delta \tau \,/ \, \Delta x^2 \approx 0.0385$ which is justified in Sec~\ref{sec:implementation}. 
+We study the numerical solution of the option with the explicit scheme as discussed in Sec~\ref{sec:theory}. Figure~\ref{fig:fd_profiles} show the absolute error between the scheme and the exact solution for partitions $\Delta x = 0.1$ and $=0.01$, focusing 1 week to maturity and 1 year.
 
-After a successful implementation of the scheme in Section~\ref{sec:implementation} we can apply the same scheme to the Option Pricing framework. Our main findings are that the error lies at $x = 0$ (i.e. in the kink where $S=K$) in 3 out of the 4 runs, and the exception is for 1 year ($1/100$) where the max error lies at $ x = 0.01$ , right beside zero. 
-Also, the general trend is that the $\Delta x = 0.1$ grid generally has a higher error, as expected. For $\Delta x = 0.01$ the error is around $40\times$ smaller than than $\Delta x = 0.1$ on a one week contract, but around $100\times$ better for a one year contract. Close to maturity, a finer grid gives less gain due to the kink. 
+Our main findings are that the error lies at $x = 0$ (i.e. in the kink where $S=K$) or in the neighboring points. For $\Delta x = 0.01$ the error is around $40\times$ smaller than $\Delta x = 0.1$ on a one week contract, but around $100\times$ better for a one year contract. Close to maturity, a finer grid gives less gain due to the kink.
 
 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/fd_profiles.png}
-\caption{Absolute error $|u_{fd} - u_{exact}|$ between the finite difference solution against the exact.  The blue graphs show $\Delta x = 0.1$ a  more rough grid than $\Delta x = 0.01$. The kink lies at $x = \log(S/K) = 0$. The top panel shows 1 week before maturity, and below shows 1 year before maturity. y-axis is log-scale.}
+\caption{Absolute error $|u_{fd} - u_{exact}|$ between the finite difference solution against the exact.  The blue graphs show $\Delta x = 0.1$ a  more rough grid than $\Delta x = 0.01$. The kink lies at $x = \ln(S/K) = 0$. The top panel shows 1 week before maturity, and below shows 1 year before maturity. y-axis is log-scale.}
 \label{fig:fd_profiles}
 \end{figure}
 
 In Figure~\ref{fig:fd_convergence} we investigate how the 
-scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks to maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. As in Figure~\ref{fig:fd_profiles} the errors here also grows with a coarser grid. The error scales with a slope and $2$ (like $\sin(\pi x)$) for all curves on fine grids, and for 13- and 52-weeks on all grids. But, close to maturity, the slope is 2 only on fine grids. 
+scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks to maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. The error scales with a slope of $2$ (like $\sin(\pi x)$) for all curves on fine grids, and for 13- and 52-weeks on all grids.
 
-In contrast to the sin function, the error for the Option does not fall like $\Delta x^2$ on all grids. On rougher grids the scheme notice the kink more, as the grid is too rough to see a smooth curve, hence the error falls slower there. The error diminishes for all grids but for $\Delta x \geq\sigma \sqrt{T - t}$, the error diminishes slower than $\Delta x^2$. We see that after the blue dashed line, the 1 week error continues to grow for increased $\Delta x$ but in a diminishing manner. Same goes for the 4 week contract, which grows slower after the orange dashed line.
+On rougher grids the scheme notice the kink more, as the grid is too rough to see a smooth curve, hence the error falls slower there. The error diminishes for all grids but for $\Delta x \geq\sigma \sqrt{T - t}$, the error diminishes slower than $\Delta x^2$. We see that after the blue dashed line, the 1 week error continues to grow for increased $\Delta x$ but in a diminishing manner. Same goes for the 4 week contract, which grows slower after the orange dashed line.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/fd_convergence.png}
-\caption{Max error as a function of $\Delta x = 0.1/n$ for $n = 1, 2, ..., 10$. The gray: sin$(\pi x)$ as our verification. The dotted refrence line has slope $2$.
+\caption{Max error as a function of $\Delta x = 0.1/n$ for $n = 1, 2, ..., 10$. The gray: sin$(\pi x)$ as our verification. The dotted reference line has slope $2$.
 The dashed lines (blue and orange) corresponds to 1 and 4 week maturities graphs following
 $\Delta x = \sigma \sqrt{T - t} = 0.2\cdot \sqrt{1/52} = 0.028$ for $T -t = 1$ week and $0.055$ for $T - t = 4$ weeks. 
 Both x- and y-axis are log-scale.}
 \label{fig:fd_convergence}
 \end{figure}
-

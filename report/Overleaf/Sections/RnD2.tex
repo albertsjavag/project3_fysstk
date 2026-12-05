@@ -1,6 +1,6 @@
 \subsection{The scheme against neural networks}
 
-In Figure~\ref{fig:kink_decomp} we gain a better understanding of what the network has to learn and why this can be troublesome. We plot the g-functions, both the naive and the kink-free against the exact 1 week solution. Below shows how much the two g functions deviate from the exact solution, i.e. what the networks have to learn. For the naive g we clearly see a pointy spike near strike. Meanwhile, the kink-free trial g we only need to correct a smooth almost flat curve. The two different functions are identical near the edges. In addition to the figure, we also calculated that at 1 week the kink-free g beats the naive g with $\max |u_{exact} - g| = 3.0\times1 0^{-3}$ versus $8.4\times 10^{-3}$. When we calculate the same for 1 year the naive g has max error of $1.2\times 10^{-1}$ and the kink-free is slightly higher with $1.4\times10^{-1}$. For a 1 year contract the problems is no longer the kink near strike. 
+In Figure~\ref{fig:kink_decomp} we gain a better understanding of what the network has to learn and why this can be troublesome. We plot the g-functions, both the naive and the kink-free against the exact 1 week solution. For the naive g we clearly see a pointy spike near strike. Meanwhile, the kink-free trial g the network only need to correct a smooth almost flat curve. For 1 year the naive g has max error of $1.2\times 10^{-1}$ and the kink-free is slightly higher with $1.4\times10^{-1}$. For a 1 year contract the problems is no longer the kink near strike. 
 
 \begin{figure}[htbp]
 \centering
@@ -9,19 +9,19 @@ In Figure~\ref{fig:kink_decomp} we gain a better understanding of what the netwo
 \label{fig:kink_decomp}
 \end{figure}
 
-Figure~\ref{fig:methods_error} explain some interesting insights. For 1 week the error lies near or at $x = 0$ for all methods. The only difference is how big the errors are. We observe that the kink-free and the naive network is similar almost everywhere except in the kink. This confirms our expectation from Figure~\ref{fig:kink_decomp} where we investigate their differences. PINN generally has big absolute error across the whole domain. For 1 year the scheme, the kink-free network and PINN are at similar levels, with PINN reaching its maximum error the right boundary. Naive trial has a broad dome around strike and is around $70\times$ worse than then kink-free with an error of $8.0\times10^{-2}$ against $1.1\times10^{-3}$. 
+In figure~\ref{fig:methods_error}, for 1 week the error lies near or at $x = 0$ for all methods. We observe that the kink-free and the naive network is similar almost everywhere except in the kink. PINN generally has big absolute error across the whole domain. For 1 year the scheme, the kink-free network and PINN are at similar levels, with PINN reaching its maximum error the right boundary. Naive trial has a broad dome around strike and is around $70\times$ worse than then kink-free. 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/methods_error_x.png}
 \caption{Plot of absolute error $|u - u_{exact}|$ against x. 
-Top panel show 1 week until maturity, and bottom shows 1 year. The deep draw-downs are due to sign changes in the error term. The black line iwth points shows the scheme with $\Delta x = 0.1$. Networks are tanh [2, 30, 30, 1] with seed 0. y-axis is log-scale.}
+Top panel show 1 week until maturity, and bottom shows 1 year. The deep draw-downs are due to sign changes in the error term. The black line with points shows the scheme with $\Delta x = 0.1$. Networks are tanh [2, 30, 30, 1] with seed 0. y-axis is log-scale.}
 \label{fig:methods_error}
 \end{figure}
 
 
-We have seen where the error lies, but now we turn to how big the errors are for the different methods. Figure~\ref{fig:error_vs_expiry} shows the max error as we move from 1 week to 1 year to maturity. Each point is the biggest error over all $x$ at that time to maturity, with error bars for the networks. The naive network (in red) gets worse further away from expiry, and performs worse than all networks, except at 1 week where PINN has a slightly higher error. Table~\ref{tab:comparison} sums up the 1 week errors for the different methods. We see that PINN (blue) gets better further away from maturity as it is trending downwards. For all the networks, the kink free (green) performs best overall, even though we cant conclude at 1 year to maturity, where PINN and kink-free has to be considered similar. 
-The scheme with $\Delta x = 0.1$ (black) has errors comparable to PINN. In the bottom we find the scheme with $\Delta x = 0.01$ (gray), and the kink-free scheme $\Delta x = 0.1$ (yellow) outperforming all networks. At 1 week, the kink-free network is around $20\times$ better than the scheme ($1/10$), where that ratio is given by $7.2\times10^{-3}/\,3.2\times10^{-4}$. Whereas the kink-free network gets beaten by the kink-free scheme, with $3.2\times10^{-4}$ compared to $1.9\times10^{-5}$, around $17\times$ better. When both methods (the network and the scheme) learns about the kink, the scheme wins. Its the knowledge about the kink which makes the difference, not if the method is a network.  
+Figure~\ref{fig:error_vs_expiry} shows the max error as we move from 1 week to 1 year to maturity. The naive network (in red) gets worse further away from expiry, and performs worse than all networks, except at 1 week where PINN has a slightly higher error. Table~\ref{tab:comparison} sums up the 1 week errors for the different methods. We see that PINN (blue) gets better further away from maturity as it is trending downwards. For all the networks, the kink free (green) performs best overall, even though we cant conclude at 1 year to maturity, where PINN and kink-free has to be considered similar. 
+The scheme with $\Delta x = 0.1$ (black) has errors comparable to PINN. In the bottom we find the scheme with $\Delta x = 0.01$ (gray), and the kink-free scheme $\Delta x = 0.1$ (yellow) outperforming all networks. At 1 week, the kink-free network is around $20\times$ better than the scheme ($1/10$) ($7.2\times10^{-3}$ versus $3.2\times10^{-4}$). Whereas the kink-free network gets beaten by the kink-free scheme, performing around $17\times$ better. When both methods (the network and the scheme) learns about the kink, the scheme wins. Its the knowledge about the kink which makes the difference, not if the method is a network.  
 
 \begin{figure}[htbp]
 \centering
@@ -30,34 +30,30 @@ The scheme with $\Delta x = 0.1$ (black) has errors comparable to PINN. In the b
 \label{fig:error_vs_expiry}
 \end{figure}
 
-In Table~\ref{tab:comparison} we also find the run times for the different methods. With $\Delta x = 0.01$ run time is $100\times $ more than with $\Delta x= 0.1$. The schemes run on milliseconds instead of seconds for the networks. With that said, the networks evaluates quickly once trained (12 ms), so the big cost for the networks is the actual training. PINN trained for almost $4\times$ as long as the trial networks, not because it cost way more, but it trained $20\,000$ steps compared to $6\,000$ for the trial networks. The training budgets are not equal, but PINN still performs worst near maturity. Per training step PINN use $39.0 \,\text{s} / 20\,000 \approx 1.95\,\text{ms}$, while naive use $10.0 \,\text{s} / 6\,000 \approx 1.67\,\text{ms}$ (kink-free is almost the same). So PINN is a a little more expensive per step, but this can maybe be explained with it having to find initial- and boundary-conditions. 
-
-
-
 \begin{table}[htbp]
-\centering
-\caption{$\max |u - u_{exact}|$ at 1 week to expiry. $\pm$ is over $5$ seeds. The time for the networks are training times.}
+\caption{One week to expiry: max $|u - u_{\text{exact}}|$ over $x$ (networks: mean $\pm$ std over 5 seeds), the error at $S = 103.7$, between the grid points (scheme: linear interpolation; networks: seed 0), and the time (networks: training).}
 \label{tab:comparison}
-\begin{tabular}{lcc}
-\hline\hline
-Method & Max error, 1 week & Time \\
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Method & Max & $S = 103.7$ & Time \\
 \hline
-Scheme 1/10            & $7.2\times10^{-3}$ & 3.0 ms \\
-Scheme 1/100           & $1.7\times10^{-4}$ & 305 ms \\
-Kink-free scheme 1/10  & $1.9\times10^{-5}$ & 5.2 ms \\
-\hline
-Naive trial            & $(1.1 \pm 0.004)\times10^{-2}$ & $10.0 \pm 0.1$ s \\
-Kink-free trial        & $(3.2 \pm 0.3)\times10^{-4}$   & $10.4 \pm 0.3$ s \\
-PINN                   & $(1.5 \pm 0.2)\times10^{-2}$   & $39.0 \pm 3.4$ s \\
-\hline\hline
+Scheme $1/10$           & $7.2\times10^{-3}$ & $4.1\times10^{-3}$ & 3.0 ms \\
+Scheme $1/100$          & $1.7\times10^{-4}$ & $6.4\times10^{-5}$ & 305 ms \\
+Kink-free scheme $1/10$ & $1.9\times10^{-5}$ & $2.9\times10^{-3}$ & 5.2 ms \\
+Naive trial             & $1.1\times10^{-2}$ & $1.5\times10^{-3}$ & 10 s \\
+Kink-free trial         & $(3.2{\pm}0.3)\times10^{-4}$ & $2.4\times10^{-4}$ & 10 s \\
+PINN                    & $(1.5{\pm}0.2)\times10^{-2}$ & $1.1\times10^{-2}$ & 39 s \\
 \end{tabular}
+\end{ruledtabular}
 \end{table}
 
-Since the scheme depends on the chosen grid, one might wonder how it performs on the points in between. We calculated the error for $S = 103.7$ which is close to strike, but is in between the grid for both $\Delta x = 0.1$ and $\Delta x= 0.01$. There are many points to choose from, so a limitation her is that the error will depend on which point is chosen, also the networks calculations are from one run, not the mean over multiple runs. Using linear interpolation in between the grid points, the scheme ($1/100$) still performs the best with an error of $6.4\times10^{-5}$. But the naive network and kink-free network both got a smaller error of $1.5\times10^{-3}$ and $ 2.4\times 10^{-4}$ compared to the the pain scheme and the kink free scheme and with $\Delta x = 0.1$. Their errors came to $4.1\times 10^{-3}$ and $2.9\times 10^{-3}$ respectively. Keep in mind that we measure error outside of the kink, so it does not mean that the naive network always performs better. An interesting find is that the kink-free scheme has an error of $1.9\times10^{-5}$ in the grid points, but $2.9\times10^{-3}$ in between, suggesting that interpolation is a major source of error. 
+In Table~\ref{tab:comparison} we also find the run times for the different methods. With $\Delta x = 0.01$ run time is $100\times $ more than with $\Delta x= 0.1$. The networks evaluates quickly once trained (12 ms), so the big cost for the networks is the actual training. PINN trained for almost $4\times$ as long as the trial networks, not because it cost way more, but it trained $20\,000$ steps compared to $6\,000$ for the trial networks. The training budgets are not equal, but PINN still performs worst near maturity. 
 
 
-To sum up the overall trend, Figure~\ref{fig:error_maps} show both where the error lies and how much it is for the 6 models. On a log scale, the biggest errors have a more yellow color. The scheme with $\Delta x = 0.1$ and $0.01$ both struggle the most near strike. The kink free scheme look similar but with no clear increase in error near strike. And finally, we see that PINN, has the error spread somewhat evenly everywhere, with the biggest error near maturity. This paint a more clear picture over where the local and global errors lie for the different methods. The method with the greatest error is the naive network. 
+Since the scheme depends on the chosen grid, one might wonder how it performs on the points in between. We calculated the error for $S = 103.7$ which is close to strike, but is in between the grid for both $\Delta x = 0.1$ and $\Delta x= 0.01$. There are many points to choose from, so a limitation her is that the error will depend on which point is chosen, also the networks calculations are from one run, not the mean over multiple runs. The trial-networks beats the more coarse schemes in between the grid points, but the scheme with $\Delta x=0.1$ is still best. Keep in mind that we measure error outside of the kink, so it does not mean that the naive network always performs better. An interesting find is that the kink-free scheme has a bigger error in between grid points, suggesting that interpolation is a major source of error. 
 
+
+To sum up the overall trend, Figure~\ref{fig:error_maps} show both where the error lies and how much it is for the 6 models. The scheme with $\Delta x = 0.1$ and $0.01$ both struggle the most near strike. The kink free scheme look similar but with no clear increase in error near strike. And finally, we see that PINN, has the error spread somewhat evenly everywhere, with the biggest error near maturity. The method with the greatest error is the naive network. 
 
 \begin{figure}[htbp]
 \centering
@@ -67,9 +63,9 @@ To sum up the overall trend, Figure~\ref{fig:error_maps} show both where the err
 \end{figure}
 
 
-Up to this point we have measured the error in the price of the Option contract, but here we explore its derivatives. Even if $|u - u_{exact}|$ is close to zero, does not guarantee our model has the correct shape underneath. A small error in price can be a big error in curvature. Figure~\ref{fig:greeks} show that low error in price do not mean correct Greeks across the different methods. 
+Up to this point we have measured the error in the price of the Option contract, but here we explore its derivatives. Figure~\ref{fig:greeks} show that low error in price do not mean correct Greeks across the different methods. 
 
-Our exact solution at $S = K$ is Delta $= 0.5194$ and Gamma $= 0.1437$. The naive network's Delta looks like a step in $S = 100$, and Gamma $\approx 0 $ everywhere. Its error for $u$ at strike misses with $(1.1 \pm 0.004)\times10^{-2}$ (Table~\ref{tab:comparison}), i.e. the price misses by $1.10$ with $K = 100$, and the Greeks take a wrongful shape. The rough scheme with $\Delta x = 0.1$ only has 4 points between $S = 80$ and $S =120$. Its enough to track the true Delta, but not the narrow top of the Gamma. For PINN, both Delta and Gamma are too smooth. In the figure, the best Greeks is achieved for kink-free trial network, with being almost on top of the exact solution for all $S$, except for a small step in in $S = 100$ for Gamma. The scheme with $\Delta x = 0.01$ is not included in the plot as it would only cover up the exact values. Indeed, it is even better then the kink free network with Delta $1.9\times10^{-3}$ against $2.1\times10^{-2}$, around $10\times$ better, and Gamma around $4\times$ better. That is the max error for $S$ in the interval, taking the mean over $5$ seeds. 
+The naive network's Delta looks like a step in $S = 100$, and Gamma $\approx 0 $ everywhere. Its error for $u$ at strike the price only misses by $1.10$ (with $K = 100$), but the Greeks take a wrongful shape. For PINN, both Delta and Gamma are too smooth. In the figure, the best Greeks is achieved for kink-free trial network, with being almost on top of the exact solution for all $S$, except for a small step in in $S = 100$ for Gamma. Indeed, the scheme with $\Delta x = 0.1$ is even better than the kink free network with Delta $1.9\times10^{-3}$ against $2.1\times10^{-2}$ (max error over $S \in [80, 120]$; for the network, mean over $5$ seeds), around $10\times$ better, and Gamma around $4\times$ better.
 
 
 \begin{figure}[htbp]

@@ -184,13 +184,46 @@ We will use this expression later to handle the kink in the transformed call pay
 %$\frac{\partial{S}}{\partial{T}}$
 
 \subsection{Explicit scheme}
-
 %1 giteret: xj, taoj osv
 %2 de to diffrenseapproksimasjonene
 %3 oppdateringsformelen
 %4 algoritmen: initialbetingelsene. Denne skal fungere på både sin og opsjon, noe vi tester i implementatio(?)
 %5 Stabilitet: betingelsen a ≤ 1/2 og hvorfor den gjelder. 
-%6 
+%6 Trunkeringsfeilen (referer til RnD1)
+
+To solve the heat equation numerically we used a method called explicit scheme which calculates each new value directly from known values. For the heat equation, and thus for our option price, we lay a grid over $(x,\tau)$ where $x_j=-L+j\Delta x$ for $j=0,\dots,N$ and $\tau_n= n \Delta \tau$ for different points in time $n$. Then the grid consists of points $u_j^{n} \approx u(x_j, \tau _n)$. The boundary points are $j=0 ~(x=-L)$ and $j=N ~(x=L)$, so $N=2L/\Delta x$.
+
+To solve the heat equation we need to use $u_{\tau}$ and $u_{xx}$. The curvature in each point tells us in which direction we shall go for one small step in time. 
+We approximate the first derivative with respect to time with forward-Euler and the second derivative with respect to space $(x)$ using the second-order central difference formula. We get
+\begin{align}
+\label{eq:aproximations1}
+    &\frac{\partial u}{\partial\tau} \approx \frac{u_j^{n+1} - u_j^{n}}{\Delta \tau}, \\
+    &\frac{\partial^2u}{\partial x^2} \approx \frac{u_{j+1}^{n} -2u_j^{n} + u_{j-1}^{n}}{\Delta x^2}
+\label{eq:aproximations2}
+\end{align}
+and if we set them equal and solve for $u_j^{n+1}$ we are left with 
+\begin{align}
+    u_j^{n+1} & = u_j^{n} + \alpha \left(u_{j+1}^{n} -2u_j^{n} + u_{j-1}^{n}\right) \nonumber\\
+    & = \alpha u_{j-1}^{n} + (1-2\alpha)u_j^{n}+\alpha u_{j+1}^{n}
+\label{eq:algo}
+\end{align}
+where $\alpha = \Delta \tau / \Delta x^2$.
+
+The algorithm starts at $u_j^0 = u(x_j,0)$, which in our case corresponds to the payoff with kink at $x=0$. Then, for each time step $n \rightarrow n+1$, we update every single point $u_j^{n+1}$ with the formula above and set the boundary points to $u_0^{n+1} = u(-L,\tau_{n+1})$ and $u_N^{n+1} = u(L, \tau_{n+1})$. We repeat this as many times as desired. Notice that the boundary points are given exactly, so the explicit scheme yields no error there. 
+
+However, the interior points in between do have errors. By Taylor expanding the exact solution about $(x_i,\tau_n)$, we obtain the truncation error 
+\begin{equation*}
+    T = \frac{\Delta \tau}{2}u_{\tau \tau} - \frac{\Delta x^2}{12}u_{xxxx} + \mathcal{O}(\Delta\tau^2+\Delta x^4) = \mathcal{O}(\Delta \tau) + \mathcal{O}(\Delta x^2).
+\end{equation*}
+Here $T$ is how much the exact solution misses when put into the scheme. The full expansion can be found in the Appendix~\ref{sec:taylor}. The Taylor argument requires $u_{\tau\tau}$ and $u_{xxxx}$ to exist and be bounded. Because of the kink in the payoff, these derivatives do not remain uniformly bounded near $x=0$ as $\tau\to0$, which affects the numerical accuracy near expiry, something we will take a look at in Section~\ref{sec:RnD1}.
+
+We also need to ensure that the scheme is stable. When the weights $\alpha$, $1-2\alpha$, and $\alpha$ from equation~\ref{eq:algo} are non-negative, they sum to one, so each updated interior value is a weighted average of its previous value and its two neighbours. The update therefore creates no new maxima or minima. Since $\alpha>0$, the middle weight becomes negative when $\alpha>1/2$, giving the stability condition 
+\begin{equation*}
+    \alpha=\frac{\Delta\tau}{\Delta x^2}\le\frac{1}{2}.
+\end{equation*}
+If this condition is violated, high-frequency errors can grow from step to step and eventually overwhelm the solution. 
+
+With fixed $\alpha$, we have $\Delta\tau=\alpha\Delta x^2$, so the $\mathcal{O}(\Delta\tau)$ term also becomes $\mathcal{O}(\Delta x^2)$. For sufficiently smooth solution and a stable scheme, the global error is therefore $\mathcal{O}(\Delta x^2)$. Our choice of $\alpha$ is explained in the implementation section~\ref{sec:impscheme}.
 
 % ---- ALB: Networks osv ----
 \subsection{The networks}

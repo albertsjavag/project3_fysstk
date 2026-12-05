@@ -1,31 +1,29 @@
 
 \subsubsection{Code and reproducibility}
-All necessary code for this project is gathered in a $\texttt{Code/}$ folder. In there lies a $\texttt{src/}$ folder, where all reusable code is implemented, i.e. our methods, like the scheme and the training of the networks etc. Each experiment lies in its own script in $\texttt{parts/}$. Every number in this report can be found in $\texttt{outputs/}$. In $\texttt{results/}$ we find $\texttt{.npz}$ files with the results from all the scans, like trained networks and validation cost. The test functions can all be found in the $\texttt{tests/}$ folder.
+All resusable code is implemented in a $\texttt{src/}$ folder. Each experiment lies in its own script in $\texttt{parts/}$. Every number in this report can be found in $\texttt{outputs/}$. 
 
-The three sources of randomness are the initial weights in the networks, where the collocation points end up and, lastly, where the validation points land. Each has its own standard configuration for seeds derived from one base-seed, so changing one does not affect the others. The validation points do not change between seeds. We used either $3$ or $5$ different seeds depending on how costly the methods are, but for the final numbers we used $10$ seeds.
+The two sources of randomness are the initial weights in the networks and where the collocation points end up, each is given its own seed. The validation points are generated with the same seed every time. We used either $3$ or $5$ different seeds depending on how costly the methods are, but for the final numbers we used $10$ seeds.
 
-To give a reference on computational time in this report: everything is run on a MacBook Air (15", 2025) with Apple M4-chip and 16 GB memory. Both the schemes and the networks are run locally on the processor (CPU). 
+Everything is run on a MacBook Air (15", 2025) with Apple M4-chip and 16 GB memory. Both the schemes and the networks are run locally on the processor (CPU). 
 
 \subsubsection{The explicit scheme}
+\label{sec:impscheme}
 As discussed in Sec~\ref{sec:theory}, we change variable to  $x = \ln(S/K)$ so strike lies at $x = 0$. 
 
-To justify why we use $x \in [-L, L] = [-1, 1]$, we ran the scheme for each combination of our right boundary, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the biggest error lies. At the right boundary we ran with  $C \approx S$ (method a) and $C \approx S - K e^{-r(T -t)}$ (method b). The boundary for (a) gives the biggest price error: $99.9$ for $1$ week and $95.1$ for $1$ year, and it lies in the right boundary ($S = 272$).
-Those two numbers $99.9$ and $95.1$ are exactly $Ke^{-r(T - t)}$. The second method gets the biggest error at strike, with a small error of $0.017$ at one week and $0.002$ at one year, so the boundary does not contribute. Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61)$ on a one year contract, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. $L= 1$ leaves the rest of the error near the kink. Our domain is $x \in [-1, 1]$ which corresponds to $S \in [36.8, 271.8]$. Also, $L/\Delta x$ is a whole number, so $x = 0$ lie at the grid for both choices of $\Delta x$.
+To justify why we use $x \in [-L, L] = [-1, 1]$, we ran the scheme for each combination of our right boundary in Sec~\ref{sec:theory}, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the biggest error lies (see Table~\ref{tab:boundaries} in Section~\ref{sec:appendix}). Our conclusion is that $L=0.5$ is to short and $L = 1.5$ does not improve our results. Our domain is $x \in [-1, 1]$ which corresponds to $S \in [36.8, 271.8]$. Also, $L/\Delta x$ is a whole number, so $x = 0$ lie at the grid for both choices of $\Delta x$.
 
-
-When we calculated the absolute error of the scheme for different $\Delta x$ we found an inconsistency: the error relied on both $\Delta x$ and $\alpha$. Therefore, we chose to fix $\alpha$ for all $\Delta x$. The scheme moves in steps of length $\Delta\tau$, so it can only stop after a whole number of steps. With $\alpha = 1/2$ one step is three months, so one week would be skipped. We choose $\Delta \tau$ to be exactly $1$ week on the coarse grid ($\Delta x = 0.1$), so $1$ year would be $52$ steps. We choose
+We chose to fix $\alpha$ for all $\Delta x$, so the measured error only depends on $\Delta x$. With $\alpha = 1/2$ one step is three months, so one week would be skipped, so we choose $\Delta \tau$ to be exactly $1$ week on the coarse grid ($\Delta x = 0.1$), so $1$ year would be $52$ steps. We get
 
 \begin{equation*}
     \alpha = \frac{\Delta\tau}{\Delta x^2} = \frac{\tau_1}{(0.1)^2} \approx 0.0385,
 \qquad \tau_1 = \frac{\tau_{\max}}{52}
 \end{equation*}
 
-which leaves it well under the stability limit of $\alpha \leq 1/2$. With the same $\alpha$ for all grids the time step $\Delta\tau = \alpha \Delta x^2$ becomes shorter on finer grids.
+which leaves it well under the stability limit of $\alpha \le 1/2$
 
-The kink-free trial networks gets help with the kink at strike, so for a fair comparison we implement a kink-free scheme as well. We subtract the ramp $R$ which has a known solution and let the scheme solve the rest $v = u - R$. Here we use exactly the same explicit scheme, just changing the input data with $u_0 - \max(x, 0)$. We get the usual boundary values minus $R(-L, \tau)$ in the left boundary, and minus $R(L, \tau)$ in the right boundary. When the scheme is finished we add $R$ back to each point on the grid. Then we are only left with our solution $u$. 
+The kink-free trial network gets help with the kink at strike, so for a fair comparison we implement a kink-free scheme as well. We subtract the ramp $R$ which has a known solution and let the scheme solve the rest $v = u - R$. When the scheme is finished we add $R$ back to each point on the grid. This solution is possible due to linearity in the heat equation.
 
-
-When choosing a $\Delta x$ we need to consider the cost of making the grid finer. For $n_x$ number of points in the domain, and $n_\tau$ number of time steps, the cost grows by multiplying the two:
+For $n_x$ number of points in the domain, and $n_\tau$ number of time steps, the cost grows by multiplying the two:
 \begin{equation*}
     n_x \approx \frac{2L}{\Delta x}, \qquad
     n_\tau = \frac{\tau_{\max}}{\alpha\,\Delta x^2}, \quad
@@ -35,24 +33,17 @@ When choosing a $\Delta x$ we need to consider the cost of making the grid finer
 We multiply as each step updated all $n_x$ points. So a halved $\Delta x$ gives approximately $8\times$ the cost. 
 
 \subsubsection{The networks}
-There are two inputs to our network $(x, s)$ where $s = \tau / \tau_\max \in [0, 1]$. The time is scaled because $\tau_\max = 0.02$ is so small. The output of the network is one number $N$  with a linear output layer, i.e. no activation for the last layer. For PINN $u = N$ directly, but for the trial networks we multiply $N$ by a factor which is zero at the boundaries and at $s  =0$, as described in Section~\ref{sec:theory}. The starting weights in the networks are drawn from a Gaussian distribution with variance $1/n_{\text{in}}$~\cite{lecun1998} where the denominator is the number of nodes in the previous layer. For $\operatorname{ReLU}$, $2/n_{\text{in}}$ is used with He-initialization~\cite{he2015}. All biases start at $0.01$. 
+There are two inputs to our network $(x, s)$ where $s = \tau / \tau_\max \in [0, 1]$. The time is scaled because $\tau_\max = 0.02$ is so small. The output of the network is one number $N$  with a linear output layer. For PINN $u = N$ directly, but for the trial networks we multiply $N$ by a factor which is zero at the boundaries and at $s  =0$, as described in Section~\ref{sec:theory}. The starting weights in the networks are drawn from a Gaussian distribution with variance $1/n_{\text{in}}$~\cite{lecun1998} ($2/n_{\text{in}}$ for $\operatorname{ReLU}$~\cite{he2015}) where where $n_\text{in}$ is the number of nodes in the previous layer.
 
-The residual $u_\tau - u_{xx}$ demands the first derivative in time and second derivative in space of the network. Those are computed directly with JAX~\cite{jax2018}, using exact differentiation with chain rule. The errors of the scheme get down to around $10^{-5}$ so the networks need to be precise enough to see the difference. We calculate with double precision (64-bit) not the JAX standard of 32-bits. The training steps are just-in-time compiled with JAX so the compiling is just a one time cost, and not included in the training times we report. We have used Adam~\cite{kingma2015} with standard values $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\varepsilon = 10^{-8}$.
+The residual $u_\tau - u_{xx}$ demands the first derivative in time and second derivative in space of the network. Those are computed directly with JAX~\cite{jax2018}, using exact differentiation with chain rule. The errors of the scheme get down to around $10^{-5}$ so the networks need to be precise enough to see the difference. We calculate with double precision (64-bit) not the JAX standard of 32-bits. The training steps are just-in-time compiled with JAX so the compiling is just a one time cost, and not included in the training times we report. We have used Adam~\cite{kingma2015} with standard parameters.
 
-Since GELU can be costly to compute it is often approximated by
-\begin{equation*}
-    \operatorname{GELU}(z) \approx \frac{z}{2}
-    \Big( 1 + \operatorname{tanh}\Big[ \sqrt{\frac{2}{\pi}}(z + 0.044715z^3)\Big]\Big)
-\end{equation*}
-
-which agrees with equation~\ref{eq:GELU} better than $5\times10^{-4}$ everywhere on $[-8, 8]$\cite[Eq.~(8.27)]{hjorthjensen2026}. JAX uses this approximation. 
-
+JAX uses an approximation~\cite{jaxgelu} for GELU (Formula in Appendix: Equation~\ref{eq:gelu_approx}), which  agrees with equation~\ref{eq:GELU} better than $5\times10^{-4}$ everywhere on $[-8, 8]$\cite[Eq.~(8.27)]{hjorthjensen2026}. 
 
 \subsubsection{Training and evaluation}
 
- Our three point sets each serve their own purpose. For the collocations points we draw $n$ points randomly in $(x, s)\in[-1, 1]\times [0, 1]$. Our standard is uniformly distributed, but later we will investigate having half of the points clustered around the kink (Section~\ref{sec:RnD3}). Figure~\ref{fig:collocation} show how the data look when there are more collocation points near strike. These point are used for residuals in training the networks. 
+The collocations points we draw $n$ points randomly in $(x, s)\in[-1, 1]\times [0, 1]$. Our standard is uniformly distributed, but later we will investigate having half of the points clustered around the kink (Section~\ref{sec:RnD3}). Figure~\ref{fig:collocation} show how the data look when there are more collocation points near strike. These point are used for residuals in training the networks. 
 
-We use the same $500$ validations points in the whole report to choose hyperparameters and weights. They are also drawn uniformly from the same $(x, s)$ as above. The validation cost are the residuals measured against these points, not the exact solution. The test set is the only one measuring exactly against the Black-Scholes formula Equation~\ref{eq:bs_formula}. The final test is evaluated against a test grid $(x, \tau) \in X \times T, \quad X = \{-1, -0.995, \dots, 1\}, \quad T = \{1, 2, 4, 8, 13, 26, 52\} \text{ weeks}$, which is only used once in the end. 
+We use the same $500$ uniformly distributed validations points in the whole report to choose hyperparameters and weights. The validation cost are the residuals measured against these points, not the exact solution. The test set is the only one measuring exactly against the Black-Scholes formula Equation~\ref{eq:bs_formula}. The final test is evaluated against a test grid $(x, \tau) \in X \times T, \quad X = \{-1, -0.995, \dots, 1\}, \quad T = \{1, 2, 4, 8, 13, 26, 52\} \text{ weeks}$, which is only used once in the end. 
 
 
 \begin{figure}[htbp]
@@ -62,15 +53,13 @@ We use the same $500$ validations points in the whole report to choose hyperpara
 \label{fig:collocation}
 \end{figure}
 
-When it comes to training the networks, the cost is calculated on all collocation points at the same time. The gradient is found using autodiff, and Adam updates the weights. We use $6\,000$ iterations for the trial networks and $20\,000$ for PINN. The validation costs are measured every $50$th step, and the weigths with the lowest cost are saved.
-
-We measure computational time to evaluate the cost for different methods, as this is critical for finding comparing methods. A number always represent either one single run or the average run time for multiple seeds.
+We use $6\,000$ iterations for the trial networks and $20\,000$ for PINN. The validation costs are measured every $50$th step, and the weights with the lowest cost are saved.
 
 \subsubsection{Testing}
-There are $26$ test functions written with descriptive names that all pass, verifying our methods. Some examples are the variable change back and forth, the scheme denying an unstable $\alpha$ and the kink-free trial network satisfying the conditions for all weights.  
+There are $26$ test functions verifying our methods. Some examples are the variable change back and forth, the scheme denying an unstable $\alpha$ and the kink-free trial network satisfying the conditions for all weights.  
 
-To eliminate major mistakes in the code, we run the scheme for $\sin(\pi x)$ which has a known solution and no kink. If anything goes wrong there, it is due to wrong implementation. We found that the error falls exactly like $\Delta x^2$ with a slope of $2$. Hence, making the grid $10$ times finer results in $100$ times less error going from $1.03\times10^{-3}$ to $1.03\times10^{-5}$. We also tested that our trial network solves the sine case with a max error under $10^{-2}$. 
+To eliminate major mistakes in the code, we run the scheme for $\sin(\pi x)$ which has a known solution and no kink. We found that the error falls exactly like $\Delta x^2$ with a slope of $2$. We also tested that our trial network solves the sine case with a max error under $10^{-2}$. 
 
-The Black-Scholes formula is the exact solution all errors are measured against. Any mistake in implementation here would result in faulty numbers in the whole report. The calculated call option price at $S = K = 100$ with one year to maturity using $r = 0.05$ and $\sigma = 0.2$ our code gives $10.4506$. When calculating the same by hand with $d_1 = 0.35$ and $d_2 = 0.15$  from Equation~\ref{eq:d1_d2}, the analytical Black-Scholes formula (Equation~\ref{eq:bs_formula}) gives the same price of $10.4506$.
+The calculated call option price at $S = K = 100$ with one year to maturity using $r = 0.05$ and $\sigma = 0.2$, our code gives $10.4506$. When calculating the same by hand with $d_1 = 0.35$ and $d_2 = 0.15$  from Equation~\ref{eq:d1_d2}, the analytical Black-Scholes formula (Equation~\ref{eq:bs_formula}) gives the same price.
 
 
