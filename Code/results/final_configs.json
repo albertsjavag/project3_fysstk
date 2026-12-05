@@ -1,0 +1,82 @@
+{
+ "kink_free": {
+  "method": "kink_free",
+  "sizes": [
+   2,
+   50,
+   50,
+   50,
+   50,
+   50,
+   1
+  ],
+  "learning_rate": 0.01,
+  "activation": "gelu",
+  "n_col": 4000,
+  "placement": "kink"
+ },
+ "kink_free_uniform": {
+  "method": "kink_free",
+  "sizes": [
+   2,
+   50,
+   50,
+   50,
+   50,
+   50,
+   1
+  ],
+  "learning_rate": 0.01,
+  "activation": "gelu",
+  "n_col": 4000,
+  "placement": "uniform"
+ },
+ "pinn": {
+  "method": "pinn",
+  "sizes": [
+   2,
+   50,
+   50,
+   50,
+   1
+  ],
+  "learning_rate": 0.003,
+  "activation": "gelu",
+  "n_col": 4000,
+  "placement": "uniform",
+  "w_initial": 10.0,
+  "w_boundary": 10.0
+ },
+ "naive": {
+  "method": "naive",
+  "sizes": [
+   2,
+   50,
+   50,
+   50,
+   50,
+   50,
+   1
+  ],
+  "learning_rate": 0.01,
+  "activation": "gelu",
+  "n_col": 4000,
+  "placement": "kink"
+ },
+ "relu": {
+  "method": "kink_free",
+  "sizes": [
+   2,
+   50,
+   50,
+   50,
+   50,
+   50,
+   1
+  ],
+  "learning_rate": 0.01,
+  "activation": "relu",
+  "n_col": 4000,
+  "placement": "kink"
+ }
+}
