@@ -73,19 +73,19 @@ Training time                & $155 \pm 6$ s & $333 \pm 9$ s \\
 \end{tabular}
 \end{table}
 
-Finally, we compare the tuned network to pre-tuning and to the scheme, both kink-free and plain with $\Delta x = 1/10$. For the first time we use the exact solution $u_{exact}$ when we in Figure~\ref{fig:tuning_vs_expiry} plot the $\max$ error of the networks against different times to expiry. 
+Finally, we compare the tuned network to pre-tuning and to the scheme, both kink-free and plain with $\Delta x = 1/10$. For the first time in this section we use the exact solution $u_{exact}$ when we in Figure~\ref{fig:tuning_vs_expiry} plot the $\max$ error of the networks against different times to expiry. The kink-free trial network performs around $18\times$ better for $1$ week after tuning. PINN is slightly worse near maturity.
 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/tuning_vs_expiry.png}
-\caption{$\max$ error against time to expiry between $1$week and $1$year. The gray dashed line shows the scheme with $\Delta x= 1/10$, and the gray dotted is the kink-free scheme with the same $\Delta x$. The green dashed shows the kink-free trial network before tuning, and the green solid line shows the same network after tuning. Similarly, blue dashed and solid lines are PINN before and after tuning. $u_{exact}$ is used for the first time.
+\caption{$\max$ error against time to expiry between $1$week and $1$year. The gray dashed line shows the scheme with $\Delta x= 1/10$, and the gray dotted is the kink-free scheme with the same $\Delta x$. The green dashed shows the kink-free trial network before tuning, and the green solid line shows the same network after tuning. Similarly, blue dashed and solid lines are PINN before and after tuning. $u_{exact}$ is used for the first time in this section.
 The y-axis is log-scale.}
 \label{fig:tuning_vs_expiry}
 \end{figure}
 
-In Table~\ref{tab:final_test} we see that the kink-free trial network is better for all times after the tuning, it performs around $18\times$ better for $1$ week and around $3.3\times$ better for $1$ year. At $1$ week it performs equally good as the kink-free scheme. PINN was not improves near time to maturity. 
-At $1 year$
+Table~\ref{tab:final_test} shows our final numbers across $10$ seeds. At $1$ week the kink-free trial network performs as well as the kink-free scheme, and it is around $10\times$ better than the scheme with $\Delta x= 0.01$. That scheme is the best performer at $1$ year. We also found that the naive network and ReLU have validation cost at the same level as the kink-free network but perform $600\times$ ($1$ week) and $75\times$ ($1$ year) worse against the exact solution. 
+
 \begin{table}[htbp]
 \caption{Final test: max $|u - u_{\text{exact}}|$ on the test grid at 1 week and 1 year to expiry; fractions are the grid spacing $\Delta x$. Networks: mean $\pm$ std over 10 seeds.}
 \label{tab:final_test}

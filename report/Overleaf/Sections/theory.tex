@@ -107,7 +107,7 @@ where
     d_1 =
     \frac{\ln(S/K)+(r+\sigma^2/2)(T-t)}
          {\sigma\sqrt{T-t}},
-    \qquad
+    \quad
     d_2=d_1-\sigma\sqrt{T-t},
     \label{eq:d1_d2}
 \end{equation}
@@ -123,7 +123,7 @@ We first introduce the variables
     \tau=\frac{\sigma^2}{2}(T-t), \qquad
     k=\frac{2r}{\sigma^2}.
 \end{equation*}
-Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=T-t=0$, so our terminal condition becomes the initial condition, just as discussed.
+Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=0$ (that is, $t=T$), so our terminal condition becomes the initial condition, just as discussed.
 
 The logarithmic coordinate removes the dependence on $S$ from the coefficients. To also remove the first-derivative and zeroth-order terms, we write 
 \begin{equation*}
@@ -184,6 +184,7 @@ We will use this expression later to handle the kink in the transformed call pay
 %$\frac{\partial{S}}{\partial{T}}$
 
 \subsection{Explicit scheme}
+\label{sec:scheme}
 %1 giteret: xj, taoj osv
 %2 de to diffrenseapproksimasjonene
 %3 oppdateringsformelen
@@ -211,7 +212,7 @@ where $\alpha = \Delta \tau / \Delta x^2$.
 
 The algorithm starts at $u_j^0 = u(x_j,0)$, which in our case corresponds to the payoff with kink at $x=0$. Then, for each time step $n \rightarrow n+1$, we update every single point $u_j^{n+1}$ with the formula above and set the boundary points to $u_0^{n+1} = u(-L,\tau_{n+1})$ and $u_N^{n+1} = u(L, \tau_{n+1})$. We repeat this as many times as desired. Notice that the boundary points are given exactly, so the explicit scheme yields no error there. 
 
-However, the interior points in between do have errors. By Taylor expanding the exact solution about $(x_i,\tau_n)$, we obtain the truncation error 
+However, the interior points in between do have errors. By Taylor expanding the exact solution about $(x_j,\tau_n)$, we obtain the truncation error 
 \begin{equation*}
     T = \frac{\Delta \tau}{2}u_{\tau \tau} - \frac{\Delta x^2}{12}u_{xxxx} + \mathcal{O}(\Delta\tau^2+\Delta x^4) = \mathcal{O}(\Delta \tau) + \mathcal{O}(\Delta x^2).
 \end{equation*}

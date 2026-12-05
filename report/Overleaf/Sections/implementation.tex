@@ -10,16 +10,16 @@ Everything is run on a MacBook Air (15", 2025) with Apple M4-chip and 16 GB memo
 \label{sec:impscheme}
 As discussed in Sec~\ref{sec:theory}, we change variable to  $x = \ln(S/K)$ so strike lies at $x = 0$. 
 
-To justify why we use $x \in [-L, L] = [-1, 1]$, we ran the scheme for each combination of our right boundary in Sec~\ref{sec:theory}, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the biggest error lies (see Table~\ref{tab:boundaries} in Section~\ref{sec:appendix}). Our conclusion is that $L=0.5$ is to short and $L = 1.5$ does not improve our results. Our domain is $x \in [-1, 1]$ which corresponds to $S \in [36.8, 271.8]$. Also, $L/\Delta x$ is a whole number, so $x = 0$ lie at the grid for both choices of $\Delta x$.
+To justify why we use $x \in [-L, L] = [-1, 1]$, we ran the scheme for each combination of our right boundary in Sec~\ref{sec:theory}, and $L = 0.5,\, 1.0,\, 1.5$ on $\Delta x = 0.01$ and see where the biggest error lies (see Table~\ref{tab:boundaries} in Section~\ref{sec:appendix}). Our conclusion is that $L=0.5$ is too short and $L = 1.5$ does not improve our results. Our domain is $x \in [-1, 1]$ which corresponds to $S \in [36.8, 271.8]$. Also, $L/\Delta x$ is a whole number, so $x = 0$ lie at the grid for both choices of $\Delta x$.
 
-We chose to fix $\alpha$ for all $\Delta x$, so the measured error only depends on $\Delta x$. With $\alpha = 1/2$ one step is three months, so one week would be skipped, so we choose $\Delta \tau$ to be exactly $1$ week on the coarse grid ($\Delta x = 0.1$), so $1$ year would be $52$ steps. We get
+We chose to fix $\alpha$ for all $\Delta x$, so the measured error only depends on $\Delta x$. With $\alpha = 1/2$ one step is three months, then one week would be skipped, so we choose $\Delta \tau$ to be exactly $1$ week on the coarse grid ($\Delta x = 0.1$) such that $1$ year would be $52$ steps. We get
 
 \begin{equation*}
     \alpha = \frac{\Delta\tau}{\Delta x^2} = \frac{\tau_1}{(0.1)^2} \approx 0.0385,
 \qquad \tau_1 = \frac{\tau_{\max}}{52}
 \end{equation*}
 
-which leaves it well under the stability limit of $\alpha \le 1/2$
+which leaves it well under the stability limit of $\alpha \le 1/2$~\ref{sec:theory}.
 
 The kink-free trial network gets help with the kink at strike, so for a fair comparison we implement a kink-free scheme as well. We subtract the ramp $R$ which has a known solution and let the scheme solve the rest $v = u - R$. When the scheme is finished we add $R$ back to each point on the grid. This solution is possible due to linearity in the heat equation.
 
@@ -33,17 +33,18 @@ For $n_x$ number of points in the domain, and $n_\tau$ number of time steps, the
 We multiply as each step updated all $n_x$ points. So a halved $\Delta x$ gives approximately $8\times$ the cost. 
 
 \subsubsection{The networks}
-There are two inputs to our network $(x, s)$ where $s = \tau / \tau_\max \in [0, 1]$. The time is scaled because $\tau_\max = 0.02$ is so small. The output of the network is one number $N$  with a linear output layer. For PINN $u = N$ directly, but for the trial networks we multiply $N$ by a factor which is zero at the boundaries and at $s  =0$, as described in Section~\ref{sec:theory}. The starting weights in the networks are drawn from a Gaussian distribution with variance $1/n_{\text{in}}$~\cite{lecun1998} ($2/n_{\text{in}}$ for $\operatorname{ReLU}$~\cite{he2015}) where where $n_\text{in}$ is the number of nodes in the previous layer.
+
+There are two inputs to our network $(x, s)$ where $s = \tau / \tau_\max \in [0, 1]$. The time is scaled because $\tau_\max = 0.02$ is so small. The output of the network is one number $N$  with a linear output layer. For PINN $u = N$ directly, but for the trial networks we multiply $N$ by a factor which is zero at the boundaries and at $s  =0$, as described in Section~\ref{sec:theory}. The starting weights in the networks are drawn from a Gaussian distribution with variance $1/n_{\text{in}}$~\cite{lecun1998} ($2/n_{\text{in}}$ for $\operatorname{ReLU}$~\cite{he2015}) where $n_\text{in}$ is the number of nodes in the previous layer.
 
 The residual $u_\tau - u_{xx}$ demands the first derivative in time and second derivative in space of the network. Those are computed directly with JAX~\cite{jax2018}, using exact differentiation with chain rule. The errors of the scheme get down to around $10^{-5}$ so the networks need to be precise enough to see the difference. We calculate with double precision (64-bit) not the JAX standard of 32-bits. The training steps are just-in-time compiled with JAX so the compiling is just a one time cost, and not included in the training times we report. We have used Adam~\cite{kingma2015} with standard parameters.
 
-JAX uses an approximation~\cite{jaxgelu} for GELU (Formula in Appendix: Equation~\ref{eq:gelu_approx}), which  agrees with equation~\ref{eq:GELU} better than $5\times10^{-4}$ everywhere on $[-8, 8]$\cite[Eq.~(8.27)]{hjorthjensen2026}. 
+JAX uses an approximation~\cite{jaxgelu} for GELU (Formula in Appendix: Equation~\ref{eq:gelu_approx}), which  agrees with equation~\ref{eq:GELU}~\cite[Eq.~(8.27)]{hjorthjensen2026} better than $5\times10^{-4}$ everywhere on $[-8, 8]$. 
 
 \subsubsection{Training and evaluation}
 
 The collocations points we draw $n$ points randomly in $(x, s)\in[-1, 1]\times [0, 1]$. Our standard is uniformly distributed, but later we will investigate having half of the points clustered around the kink (Section~\ref{sec:RnD3}). Figure~\ref{fig:collocation} show how the data look when there are more collocation points near strike. These point are used for residuals in training the networks. 
 
-We use the same $500$ uniformly distributed validations points in the whole report to choose hyperparameters and weights. The validation cost are the residuals measured against these points, not the exact solution. The test set is the only one measuring exactly against the Black-Scholes formula Equation~\ref{eq:bs_formula}. The final test is evaluated against a test grid $(x, \tau) \in X \times T, \quad X = \{-1, -0.995, \dots, 1\}, \quad T = \{1, 2, 4, 8, 13, 26, 52\} \text{ weeks}$, which is only used once in the end. 
+We use the same $500$ uniformly distributed validation points in the whole report to choose hyperparameters and weights. The validation cost are the residuals measured against these points, not the exact solution. The test set is the only one measuring exactly against the Black-Scholes formula Equation~\ref{eq:bs_formula}. The final test is evaluated against a test grid $(x, \tau) \in X \times T, \quad X = \{-1, -0.995, \dots, 1\}, \quad T = \{1, 2, 4, 8, 13, 26, 52\} \text{ weeks}$, which is only used once in the end. 
 
 
 \begin{figure}[htbp]
@@ -56,6 +57,8 @@ We use the same $500$ uniformly distributed validations points in the whole repo
 We use $6\,000$ iterations for the trial networks and $20\,000$ for PINN. The validation costs are measured every $50$th step, and the weights with the lowest cost are saved.
 
 \subsubsection{Testing}
+\label{sec:testing}
+
 There are $26$ test functions verifying our methods. Some examples are the variable change back and forth, the scheme denying an unstable $\alpha$ and the kink-free trial network satisfying the conditions for all weights.  
 
 To eliminate major mistakes in the code, we run the scheme for $\sin(\pi x)$ which has a known solution and no kink. We found that the error falls exactly like $\Delta x^2$ with a slope of $2$. We also tested that our trial network solves the sine case with a max error under $10^{-2}$. 
