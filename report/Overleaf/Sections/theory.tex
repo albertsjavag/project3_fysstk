@@ -159,6 +159,7 @@ Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t
 These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. ]]
 
 \subsection{Analytical solutions}
+\label{sec:analsol}
 
 Before solving the heat equation numerically, we need analytical solutions to compare against. For the initial condition $u(x,0)=\sin(\pi x)$ on $[0,1]$, with zero boundary values, the solution is
 \begin{equation*}
@@ -168,11 +169,12 @@ This gives us a smooth test problem for verifying our methods. The derivation by
 
 On the whole real line, we can instead use the heat kernel,
 
-\begin{equation*}
+\begin{equation}
+\label{eq:heatkernel}
     G(x,\tau)=\frac{1}{\sqrt{4\pi\tau}}
     \exp\left(-\frac{x^2}{4\tau}\right),
     \qquad \tau>0.
-\end{equation*}
+\end{equation}
 
 For an initial profile $u_0$, the solution is
 \begin{equation*}
