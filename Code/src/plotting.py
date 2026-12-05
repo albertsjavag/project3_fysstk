@@ -11,7 +11,7 @@ plt.rcParams.update({
     "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 7.5,
     "xtick.labelsize": 8, "ytick.labelsize": 8,
     "lines.linewidth": 1.2, "lines.markersize": 3.5,
-    "savefig.bbox": "tight",
+    "savefig.bbox": "tight", "savefig.pad_inches": 0.02,  # keeps a column figure at about 3.4 in
 })
 
 
