@@ -14,6 +14,10 @@ analytically) and a physics-informed neural network (PINN). All errors are measu
 the Black–Scholes formula. The networks are written in JAX, and all derivatives of the
 networks are computed with automatic differentiation.
 
+<p align="center">
+  <img src="Code/figures/exact_solution.png" width="500" alt="The exact Black–Scholes price over stock price and time to expiry">
+</p>
+
 The report is in `report/`.
 
 ## Installation
