@@ -1,45 +1,45 @@
 \subsection{The scheme}
 
-First, to gain some visual understanding of the problem, Figure~\ref{fig:exact_solution} plots the 3D-surface of the closed form solution of the call option. The edges $T - t= 0$ and $T -t = 1$ are marked in red, clearly showing how the solution evolves from the initial kink at $S = K$ to a smooth solution.
+First, to gain some visual understanding of the problem, Figure~\ref{fig:exact_solution} plots the 3D surface of the closed-form solution of the call option. The edges $T - t= 0$ and $T -t = 1$ are marked in red, clearly showing how the solution evolves from the initial kink at $S = K$ to a smooth solution.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/exact_solution.png}
-\caption{Black-Scholes price C for a European Call Option as a surface over stock price S and time to maturity $ T - t$. The parameters are $K = 100$, $r = 0.05$, $\sigma = 0.2$, $T = 1$ and $q = 0$ (no dividends). The domain of $S$ is cropped to $[60, 160]$ for a clean figure. The red curves show $T-t = 0$ and $ T - t = 1$, showing how the solution smooths out after the kink in $S = K$}
+\caption{Black-Scholes price $C$ for a European call option as a surface over stock price $S$ and time to maturity $ T - t$. The parameters are $K = 100$, $r = 0.05$, $\sigma = 0.2$, $T = 1$ and $q = 0$ (no dividends). The domain of $S$ is cropped to $[60, 160]$ for a clean figure. The red curves show $T-t = 0$ and $ T - t = 1$, showing how the solution smooths out after the kink in $S = K$}
 \label{fig:exact_solution}
 \end{figure}
 
-We study the numerical solution of the option with the explicit scheme as discussed in Sec~\ref{sec:scheme}. Figure~\ref{fig:fd_profiles} shows the absolute error between the scheme and the exact solution for partitions $\Delta x = 0.1$ and $0.01$, focusing 1 week to maturity and 1 year.
+We study the numerical solution of the option with the explicit scheme as discussed in Sec.~\ref{sec:scheme}. Figure~\ref{fig:fd_profiles} shows the absolute error between the scheme and the exact solution for partitions $\Delta x = 0.1$ and $0.01$, focusing 1 on week to maturity and 1 year.
 
-In Sec~\ref{sec:scheme} we learned that the kink at $x=0$ would affect the numerical accuracy. Figure~\ref{fig:fd_profiles} validates our theoretical predictions, especially in the one week before expiry graph, where we can observe sharp spikes in error around $x=0$, for both $\Delta x = 0.1$ and $\Delta x = 0.01$. The error is still visible in the 1 year case, although substantially less than for 1 week. As seen in the theory section, the truncation error is proportional to $u_{xxxx}$ and $u_{\tau \tau}$ which are large wherever the solution curves the most. In our case that is predominantly for small $\tau$ near the kink, since the whole solution smoothens out for larger and larger $\tau$. Thus, the truncation error also spreads and diminishes as we distance ourself from maturity, just as seen in the figure. 
+In Sec.~\ref{sec:scheme} we learned that the kink at $x=0$ would affect the numerical accuracy. Figure~\ref{fig:fd_profiles} validates our theoretical predictions, especially in the one week before expiry graph, where we can observe sharp spikes in error around $x=0$, for both $\Delta x = 0.1$ and $\Delta x = 0.01$. The error is still visible in the 1 year case, although substantially less than for 1 week. As seen in the theory section, the truncation error is proportional to $u_{xxxx}$ and $u_{\tau \tau}$ which are large wherever the solution curves the most. In our case that is predominantly for small $\tau$ near the kink, since the whole solution smooths out for larger and larger $\tau$. Thus, the truncation error also spreads and diminishes as we distance ourselves from maturity, just as seen in the figure. 
 
-Another thing we saw in the theory section is that the global error is $\mathcal{O}(\Delta x^2)$ for a sufficiently smooth solution, which means that we would have $100\times$ smaller error for $10\times$ finer grid. The figure shows precisely this effect, but only for the one-year contract. For a one-week contract the error for $\Delta x = 0.01$ is around $40\times$ smaller than $\Delta x = 0.1$, whereas it actually is around $100\times$ better for a one-year contract. So, although it is hard to see that in figure~\ref{fig:exact_solution}, these results in fact show that it goes from not smooth enough to sufficiently smooth. 
+Another thing we saw in the theory section is that the global error is $\mathcal{O}(\Delta x^2)$ for a sufficiently smooth solution, which means that we would have $100\times$ smaller error for a $10\times$ finer grid. The figure shows precisely this effect, but only for the one-year contract. For a one-week contract the error for $\Delta x = 0.01$ is around $40\times$ smaller than $\Delta x = 0.1$, whereas it actually is around $100\times$ better for a one-year contract. So, although it is hard to see that in Figure~\ref{fig:exact_solution}, these results in fact show that it goes from not smooth enough to sufficiently smooth. 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/fd_profiles.png}
-\caption{Absolute error $|u_{fd} - u_{exact}|$ between the finite difference solution against the exact.  The blue graphs show $\Delta x = 0.1$ a  more rough grid than $\Delta x = 0.01$. The kink lies at $x = \ln(S/K) = 0$. The top panel shows 1 week before maturity, and below shows 1 year before maturity. y-axis is log-scale.}
+\caption{Absolute error $|u_{fd} - u_{exact}|$ between the finite-difference solution and the exact solution.  The blue graphs show $\Delta x = 0.1$ a coarser grid than $\Delta x = 0.01$. The kink lies at $x = \ln(S/K) = 0$. The top panel shows 1 week before maturity, and below shows 1 year before maturity. The y-axis is log-scale.}
 \label{fig:fd_profiles}
 \end{figure}
 
 In Figure~\ref{fig:fd_convergence} we investigate how the 
-scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks from maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. The error scales with a slope of $2$ for all curves on fine grids, and for 13- and 52-weeks on all grids.
+scheme performs for different $\Delta x$, looking at solutions of the call option at $1$, $4$, $13$, and $52$ weeks from maturity. For $\Delta x = 0.01$ the plot clearly shows that the error is greatest near maturity, i.e., when we price an option with 1 week to maturity. The error scales with a slope of $2$ for all curves on fine grids, and for 13 and 52 weeks on all grids.
 
-For the 13 weeks and one year contracts, the solution has had time to become smooth, and we recover the second-order convergence, as predicted by the theory in Sec~\ref{sec:scheme}, and as in the sin test Sec~\ref{sec:testing}. This supports that the scheme is implemented correctly and gives us a reference for understanding the behavior closer to maturity. 
+For the 13-week and one-year contracts, the solution has had time to become smooth, and we recover the second-order convergence, as predicted by the theory in Sec.~\ref{sec:scheme}, and as in the sine test Sec.~\ref{sec:testing}. This supports that the scheme is implemented correctly and gives us a reference for understanding the behavior closer to maturity. 
 
-The question then is how fine the grid has to be for one-week and four-weeks contracts to also recover this second order convergence. Recall the heat kernel, Eq.~\eqref{eq:heatkernel} from Sec~\ref{sec:analsol}. This is a Gaussian with standard deviation $\sqrt{2\tau}$, which gives the characteristic width over which the kink is smoothed. Using our transformation $\tau=\sigma^2(T-t)/2$, this width becomes $\sqrt{2\tau}=\sigma\sqrt{T-t}$ in $x$. This is also the standard deviation of the log-return over the remaining time to maturity. With $\sigma=0.2$, this width is approximately $0.028$ for one week, i.e. a typical move of about $2.8\%$. We therefore expect the grid spacing to be smaller than this width to resolve the rounded region around the strike. As Figure~\ref{fig:fd_convergence} shows, the one-week and four-week curves recover a slope of $2$ on sufficiently fine grids, but converge more slowly when $\Delta x \gtrsim \sigma\sqrt{T-t}$, as indicated by the dashed lines. On these coarser grids, there are too few points across the rounded region to resolve its shape, so the scheme still notices the kink. 
+The question then is how fine the grid has to be for one-week and four-week contracts to also recover this second-order convergence. Recall the heat kernel, Eq.~\eqref{eq:heatkernel} from Sec.~\ref{sec:analsol}. This is a Gaussian with standard deviation $\sqrt{2\tau}$, which gives the characteristic width over which the kink is smoothed. Using our transformation $\tau=\sigma^2(T-t)/2$, this width becomes $\sqrt{2\tau}=\sigma\sqrt{T-t}$ in $x$. This is also the standard deviation of the log-return over the remaining time to maturity. With $\sigma=0.2$, this width is approximately $0.028$ for one week, i.e. a typical move of about $2.8\%$. We therefore expect the grid spacing to be smaller than this width to resolve the rounded region around the strike. As Figure~\ref{fig:fd_convergence} shows, the one-week and four-week curves recover a slope of $2$ on sufficiently fine grids, but converge more slowly when $\Delta x \gtrsim \sigma\sqrt{T-t}$, as indicated by the dashed lines. On these coarser grids, there are too few points across the rounded region to resolve its shape, so the scheme still notices the kink. 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/fd_convergence.png}
-\caption{Max error as a function of $\Delta x = 0.1/n$ for $n = 1, 2, ..., 10$. The gray: sin$(\pi x)$ as our verification. The dotted reference line has slope $2$.
-The dashed lines (blue and orange) corresponds to 1 and 4 week maturities graphs following
+\caption{Max error as a function of $\Delta x = 0.1/n$ for $n = 1, 2, ..., 10$. The Gray: sin$(\pi x)$ as our verification. The dotted reference line has slope $2$.
+The dashed lines (blue and orange) correspond to 1 and 4 weeks to maturity, graphs following
 $\Delta x = \sigma \sqrt{T - t} = 0.2\cdot \sqrt{1/52} = 0.028$ for $T -t = 1$ week and $0.055$ for $T - t = 4$ weeks. 
 Both x- and y-axis are log-scale.}
 \label{fig:fd_convergence}
 \end{figure}
 
-As explained in Sec~\ref{sec:scheme}, the stable scheme averages neighbouring values, which damps rapid variations in the error. As Figure~\ref{fig:fd_convergence} shows, the one-year error is smaller than the one-week error, despite requiring $52$ times as many steps at the same $\Delta x$ and $\Delta\tau$. This suggests that the smoothing of earlier errors and the smaller truncation errors in the later steps more than compensate for the additional time steps. 
+As explained in Sec.~\ref{sec:scheme}, the stable scheme averages neighbouring values, which damps rapid variations in the error. As Figure~\ref{fig:fd_convergence} shows, the one-year error is smaller than the one-week error, despite requiring $52$ times as many steps at the same $\Delta x$ and $\Delta\tau$. This suggests that the smoothing of earlier errors and the smaller truncation errors in the later steps more than compensate for the additional time steps. 
 
 
 

@@ -107,7 +107,7 @@ and $\Phi$ is the standard normal cumulative distribution function. We will use 
 
 \subsection{From Black--Scholes to the heat equation}
 
-Now that we have the Black--Scholes equation, we can transform it into the heat equation. This is very useful since the heat equation has a simpler form, allowing us to apply the numerical methods introduced below. 
+Now that we have the Black--Scholes equation, we can transform it into the heat equation~\cite[Sec.~9.11.2]{hjorthjensen2026}. This is very useful since the heat equation has a simpler form, allowing us to apply the numerical methods introduced below. 
 
 We first introduce the variables
 \begin{equation*}
@@ -117,7 +117,7 @@ We first introduce the variables
 \end{equation*}
 Here, $x$ measures the log-price relative to the strike, often called the log-moneyness. The logarithmic change of variables leaves a diffusion coefficient $\sigma^2/2$, which we absorb into the time variable $\tau$. This makes the diffusion coefficient equal to one. The dimensionless parameter $k=2r/\sigma^2$ then measures the interest rate relative to the variance rate of the stock's log-returns. Notice that expiry corresponds to $\tau=0$ (that is, $t=T$), so our terminal condition becomes the initial condition, just as discussed.
 
-The logarithmic coordinate removes the dependence on $S$ from the coefficients. To also remove the first-derivative and zeroth-order terms, we write 
+The logarithmic coordinate removes the dependence on $S$ from the coefficients~\cite[Sec.~9.11.2]{hjorthjensen2026}. To also remove the first-derivative and zeroth-order terms, we write 
 \begin{equation*}
     C(S,t)=K\exp\left(
         -\frac{k-1}{2}x-\frac{(k+1)^2}{4}\tau
@@ -128,7 +128,7 @@ Substituting this into the Black--Scholes equation gives
     \frac{\partial u}{\partial\tau}
     =\frac{\partial^2u}{\partial x^2}.
 \end{equation*}
-The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Transforming the call payoff gives
+The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Transforming the call payoff gives (see Appendix~\ref{sec:heat})
 \begin{equation*}
     u(x,0)=\max\left\{
         e^{(k+1)x/2}-e^{(k-1)x/2},0
@@ -136,7 +136,7 @@ The algebra behind this transformation is given in Appendix~\ref{sec:heat}. Tran
 \end{equation*}
 Notice that the initial condition has a kink at $x=0$, which corresponds to the strike price. Its first derivative jumps from $0$ to the left to $1$ on the right. This makes the region around the strike particularly challenging for our numerical methods near expiry and motivates the modified trial function introduced later (Section~\ref{sec:kinfree}).
 
-[[For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$ and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
+For the numerical calculations, we restrict the spatial domain to $x\in[-L,L]$~\cite[Sec.~9.11.2]{hjorthjensen2026} and solve up to $\tau_{\max}=\sigma^2T/2$. With $L=1$ and $K=100$, this corresponds to stock prices $ S\in[Ke^{-1}, Ke^{1}]\approx[36.8,271.8]$. 
 Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t)}$ at the right gives 
 \begin{equation*}
     \begin{aligned}
@@ -146,18 +146,18 @@ Using the boundary approximations $C=0$ at the left endpoint and $C=S-Ke^{-r(T-t
         \left(e^L-e^{-k\tau}\right).
     \end{aligned}
 \end{equation*}
-These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. ]]
+These conditions approximate the behavior on the unbounded domain, so truncating the domain introduces a boundary error in addition to the numerical error. 
 
 \subsection{Analytical solutions}
 \label{sec:analsol}
 
-Before solving the heat equation numerically, we need analytical solutions to compare against. For the initial condition $u(x,0)=\sin(\pi x)$ on $[0,1]$, with zero boundary values, the solution is
+Before solving the heat equation numerically, we need analytical solutions to compare against. For the initial condition $u(x,0)=\sin(\pi x)$ on $[0,1]$, with zero boundary values, the solution is~\cite[Sec.~9.7]{hjorthjensen2026}
 \begin{equation*}
     u(x,\tau)=e^{-\pi^2\tau}\sin(\pi x).
 \end{equation*}
-This gives us a smooth test problem for verifying our methods. The derivation by separation of variable is given in the appendix.
+This gives us a smooth test problem for verifying our methods. The derivation by separation of variable is given in Appendix~\ref{sec:sepvar}.
 
-On the whole real line, we can instead use the heat kernel,
+On the whole real line, we can instead use the heat kernel~\cite[Ch.~5]{wilmott1995},
 
 \begin{equation}
 \label{eq:heatkernel}
@@ -171,7 +171,7 @@ For an initial profile $u_0$, the solution is
     u(x,\tau)=\int_{-\infty}^{\infty}
     G(x-y,\tau)u_0(y)\,dy.
 \end{equation*}
-We can use this expression to find the solution for the ramp initial condition $R(x,0)=\max\{x,0\}$. For $\tau>0$, the heat kernel gives
+We can use this expression to find the solution for the ramp initial condition $R(x,0)=\max\{x,0\}$. For $\tau>0$, the heat kernel gives (derivation in Appendix~\ref{sec:ramp})
 \begin{align}
     R(x,\tau) &= \int_0^\infty G(x-y,\tau)y\,dy \nonumber\\
     &= x\Phi\left(\frac{x}{w}\right)
@@ -191,7 +191,7 @@ where $\Phi$ and $\varphi$ are the standard normal cumulative distribution funct
 %5 Stabilitet: betingelsen a ≤ 1/2 og hvorfor den gjelder. 
 %6 Trunkeringsfeilen (referer til RnD1)
 
-To solve the heat equation numerically we used a method called explicit scheme which calculates each new value directly from known values. For the heat equation, and thus for our option price, we lay a grid over $(x,\tau)$ where $x_j=-L+j\Delta x$ for $j=0,\dots,N$ and $\tau_n= n \Delta \tau$ for different points in time $n$. Then the grid consists of points $u_j^{n} \approx u(x_j, \tau _n)$. The boundary points are $j=0 ~(x=-L)$ and $j=N ~(x=L)$, so $N=2L/\Delta x$.
+To solve the heat equation numerically we used a method called explicit scheme~\cite[Sec.~2.4]{morton2005}, which calculates each new value directly from known values. For the heat equation, and thus for our option price, we lay a grid over $(x,\tau)$ where $x_j=-L+j\Delta x$ for $j=0,\dots,N$ and $\tau_n= n \Delta \tau$ for different points in time $n$. Then the grid consists of points $u_j^{n} \approx u(x_j, \tau _n)$. The boundary points are $j=0 ~(x=-L)$ and $j=N ~(x=L)$, so $N=2L/\Delta x$.
 
 To solve the heat equation we need to use $u_{\tau}$ and $u_{xx}$. The curvature in each point tells us in which direction we shall go for one small step in time. 
 We approximate the first derivative with respect to time with forward-Euler and the second derivative with respect to space $(x)$ using the second-order central difference formula. We get
@@ -211,19 +211,19 @@ where $\alpha = \Delta \tau / \Delta x^2$.
 
 The algorithm starts at $u_j^0 = u(x_j,0)$, which in our case corresponds to the payoff with kink at $x=0$. Then, for each time step $n \rightarrow n+1$, we update every single point $u_j^{n+1}$ with the formula above and set the boundary points to $u_0^{n+1} = u(-L,\tau_{n+1})$ and $u_N^{n+1} = u(L, \tau_{n+1})$. We repeat this as many times as desired. Notice that the boundary points are given exactly, so the explicit scheme yields no error there. 
 
-However, the interior points in between do have errors. By Taylor expanding the exact solution about $(x_j,\tau_n)$, we obtain the truncation error 
+However, the interior points in between do have errors. By Taylor expanding the exact solution about $(x_j,\tau_n)$, we obtain the truncation error~\cite[Sec.~2.5]{morton2005} 
 \begin{equation*}
     T = \frac{\Delta \tau}{2}u_{\tau \tau} - \frac{\Delta x^2}{12}u_{xxxx} + \mathcal{O}(\Delta\tau^2+\Delta x^4) = \mathcal{O}(\Delta \tau) + \mathcal{O}(\Delta x^2).
 \end{equation*}
 Here $T$ is how much the exact solution misses when put into the scheme. The full expansion can be found in the Appendix~\ref{sec:taylor}. The Taylor argument requires $u_{\tau\tau}$ and $u_{xxxx}$ to exist and be bounded. Because of the kink in the payoff, these derivatives do not remain uniformly bounded near $x=0$ as $\tau\to0$, which affects the numerical accuracy near expiry, something we will take a look at in Section~\ref{sec:RnD1}.
 
-We also need to ensure that the scheme is stable. When the weights $\alpha$, $1-2\alpha$, and $\alpha$ from equation~\ref{eq:algo} are non-negative, they sum to one, so each updated interior value is a weighted average of its previous value and its two neighbours. The update therefore creates no new maxima or minima. Since $\alpha>0$, the middle weight becomes negative when $\alpha>1/2$, giving the stability condition 
+We also need to ensure that the scheme is stable. When the weights $\alpha$, $1-2\alpha$, and $\alpha$ from equation~\ref{eq:algo} are non-negative, they sum to one, so each updated interior value is a weighted average of its previous value and its two neighbours. The update therefore creates no new maxima or minima. Since $\alpha>0$, the middle weight becomes negative when $\alpha>1/2$, giving the stability condition~\cite[Sec.~2.6]{morton2005}
 \begin{equation*}
     \alpha=\frac{\Delta\tau}{\Delta x^2}\le\frac{1}{2}.
 \end{equation*}
-If this condition is violated, high-frequency errors can grow from step to step and eventually overwhelm the solution. 
+If this condition is violated, high-frequency errors can grow from step to step and eventually overwhelm the solution~\cite[Sec.~2.7]{morton2005}. 
 
-With fixed $\alpha$, we have $\Delta\tau=\alpha\Delta x^2$, so the $\mathcal{O}(\Delta\tau)$ term also becomes $\mathcal{O}(\Delta x^2)$. For sufficiently smooth solution and a stable scheme, the global error is therefore $\mathcal{O}(\Delta x^2)$. Our choice of $\alpha$ is explained in the implementation section~\ref{sec:impscheme}.
+With fixed $\alpha$, we have $\Delta\tau=\alpha\Delta x^2$, so the $\mathcal{O}(\Delta\tau)$ term also becomes $\mathcal{O}(\Delta x^2)$. For sufficiently smooth solution and a stable scheme, the global error is therefore $\mathcal{O}(\Delta x^2)$~\cite[Sec.~2.6]{morton2005}. Our choice of $\alpha$ is explained in the implementation section~\ref{sec:impscheme}.
 
 % ---- ALB: Networks osv ----
 \subsection{The networks}
