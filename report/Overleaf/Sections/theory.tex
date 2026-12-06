@@ -325,13 +325,7 @@ whats left when the boundary conditions set the net to zero is our initial guess
     = u_0(x) + \frac{x+L}{2L} \bigl[u(L,\tau)-u_0(L)\bigr].
 \label{eq:naive_g}
 \end{equation}
-The correction is linear in $x$, vanishes
-at the left boundary, and adjusts the
-right boundary to its prescribed value.
-At $\tau=0$, it vanishes everywhere,
-so the initial condition is also satisfied.
-
-This naive g keeps the kink for all $\tau$, when in reality the solution is smooth. Also, the residuals can not see the kink. 
+The correction is linear in $x$, vanishes at the left boundary, and adjusts the right boundary to its prescribed value. At $\tau=0$, it vanishes everywhere, so the initial condition is also satisfied. This naive g keeps the kink for all $\tau$, when in reality the solution is smooth. Also, the residuals can not see the kink. 
 
 Alternatively, one can choose a g without the problematic kink at $x = 0$ defined as
 
