@@ -7,7 +7,7 @@ Figure~\ref{fig:kink_decomp} shows the difference $u_{\mathrm{exact}}-g$ at one 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/kink_decomposition.png}
-\caption{\textbf{Top panel:} The exact solution by 1 week, naive g with a kink and the kink-free g. \textbf{Bottom panel:} $u_{exact} - g$. For a naive g and kink-free g. Showing that the problem lies at strike ($x=0$).}
+\caption{\textbf{Top panel:} The exact solution at 1 week, naive $g$ with a kink and the kink-free $g$. \textbf{Bottom panel:} $u_{exact} - g$ for the naive $g$ and kink-free $g$, showing that the problem lies at strike ($x=0$).}
 \label{fig:kink_decomp}
 \end{figure}
 
@@ -20,8 +20,7 @@ The kink-free trial largely removes this peak, suggesting that the treatment of 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/methods_error_x.png}
-\caption{Plot of absolute error $|u - u_{exact}|$ against x. 
-Top panel show 1 week until maturity, and bottom shows 1 year. The deep draw-downs are due to sign changes in the error term. The black line with points shows the scheme with $\Delta x = 0.1$. Networks are tanh [2, 30, 30, 1] with seed 0. y-axis is log-scale.}
+\caption{Plot of absolute error $|u - u_{exact}|$ against $x$. Top panel shows 1 week until maturity, and bottom shows 1 year. The deep draw-downs are due to sign changes in the error term. The black line with points shows the scheme with $\Delta x = 0.1$. Networks are tanh [2, 30, 30, 1] with seed 0. The y-axis is log-scale.}
 \label{fig:methods_error}
 \end{figure}
 
@@ -33,7 +32,7 @@ In these experiments, accounting for the kink matters more than whether we use a
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/error_vs_expiry.png}
-\caption{Max error over x against time to expiry, 1 week up to 1 year. The dashed lines are the schemes with $\Delta x = 0.1$ and $\Delta x = 0.01$, and kink free scheme (also $\Delta x = 0.1$). The networks are the averages over 5 seeds with error bars (red has almost no deviations so we cant see the error bars). The y-axis is log-scale.}
+\caption{Max error over x against time to expiry, 1 week up to 1 year. The dashed lines are the schemes with $\Delta x = 0.1$ and $\Delta x = 0.01$, and kink-free scheme (also $\Delta x = 0.1$). The networks are the averages over 5 seeds with error bars (red has almost no deviation so we cannot see the error bars). The y-axis is log-scale.}
 \label{fig:error_vs_expiry}
 \end{figure}
 
@@ -72,7 +71,7 @@ For linear interpolation of the remainder $v=u-R$, the error is approximately $\
 \end{equation*}
 This agrees with the measured error, indicating that the interpolation dominates the much smaller grid-point error of $1.9\times10^{-5}$.
 
-To sum up the overall trend, Figure~\ref{fig:error_maps} shows both where the error lies and how much it is for the six models. The scheme with $\Delta x = 0.1$ and $0.01$ both struggle the most near strike. The kink-free scheme looks similar but with no clear increase in error near strike. And finally, we see that PINN has the error spread somewhat evenly everywhere, with the biggest error near maturity. 
+To sum up the overall trend, Figure~\ref{fig:error_maps} shows both where the error lies and how much it is for the six models. The schemes with $\Delta x = 0.1$ and $0.01$ both struggle the most near strike. The kink-free scheme looks similar but with no clear increase in error near strike. And finally, we see that PINN has the error spread somewhat evenly everywhere, with the biggest error near maturity. 
 
 \begin{figure}[htbp]
 \centering
@@ -85,7 +84,7 @@ An accurate option price does not necessarily give an accurate hedge: Delta dete
 
 Figure~\ref{fig:greeks} shows the consequence of the naive trial's fixed kink, discussed above: a step-like Delta and a computed Gamma near zero even at strike, where the exact Gamma peaks at approximately $0.144$.
 
-PINN is too smooth, with a Delta curve that is too flat and a Gamma peak of only about $0.04$, compared with the exact peak of $0.144$. Its Delta also falls below $0$ at $S=80$ and exceeds $1$ at $S=120$, violating the no-arbitrage bounds for a non-paying call. 
+PINN is too smooth, with a Delta curve that is too flat and a Gamma peak of only about $0.04$, compared with the exact peak of $0.144$. Its Delta also falls below $0$ at $S=80$ and exceeds $1$ at $S=120$, violating the no-arbitrage bounds for a call on non-dividend-paying stock.
 
 The kink-free trial follows the analytical Greeks closely, but its small Gamma jump is also expected. The remainder $u_0-\max(x,0)$ has a continuous first derivative but a jump in its second derivative, which the smooth network correction cannot cancel. 
 
@@ -97,6 +96,6 @@ Refining to $\Delta x=0.01$ reverses the comparison: the scheme's maximum Delta 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/greeks.png}
-\caption{Delta $\partial C/\partial S$ and Gamma $\partial^2C/ \partial S^2$ for $S\in [80, 120]$ one week to maturity. In gray: The exact solution, the points are scheme with $\Delta x = 0.1$, and red, green and blue: the three networks. Delta and Gamma is calculated with automatic differentiation based on the networks price, and the scheme's Greeks with central difference between neighbor points on the grid.}
+\caption{Delta $\partial C/\partial S$ and Gamma $\partial^2C/ \partial S^2$ for $S\in [80, 120]$ one week to maturity. In gray: The exact solution, the points are scheme with $\Delta x = 0.1$, and red, green and blue: the three networks. Delta and Gamma are calculated with automatic differentiation based on the networks' price, and the scheme's Greeks with central difference between neighbor points on the grid.}
 \label{fig:greeks}
 \end{figure}

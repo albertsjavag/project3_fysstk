@@ -1,7 +1,7 @@
 \subsection{Tuning the networks}
 Now that we have compared the networks against the explicit scheme, we investigate how the networks can be improved further. Unless stated otherwise, every scan uses the best hyperparameters from previous scans.
 
-Figure~\ref{fig:architecture} shows our search for the lowest validation cost for the kink-free trial network and PINN. The naive network has been left out on purpose because the error is structural at strike and the validation cost would not see it. We ran the two networks with $1$ to $5$ layers $\times$ $3$ different nodes per layer $\times $ $4$ learning rates, a total of $60$ configurations, all calculated with $3$ different seeds. The networks use tanh for activation with 1000 uniformly distributed points. The PINN network has weights $w = 100$. 
+Figure~\ref{fig:architecture} shows our search for the lowest validation cost for the kink-free trial network and PINN. The naive network has been left out on purpose because the error is structural at strike and the validation cost would not see it. We ran the two networks with $1$ to $5$ layers $\times$ $3$ different nodes per layer $\times $ $4$ learning rates, a total of $60$ configurations, all calculated with $3$ different seeds. The networks use tanh for activation with 1000 uniformly distributed points. The PINN has weights $w = 100$. 
 
 \begin{figure}[htbp]
 \centering
@@ -11,12 +11,12 @@ Figure~\ref{fig:architecture} shows our search for the lowest validation cost fo
 \end{figure}
 
 
-For PINN (bottom panel) the optimum is found at $3$ layers with $50$ nodes per layer. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return for lowering the learning rate slows significantly down. The cost only falls with around a factor of $1.6$ from $0.01$ to $0.003$.
+For PINN (bottom panel) the optimum is found at $3$ layers with $50$ nodes per layer. The chosen learning rate is $0.003$ and it sits near the edge of the search. While we have not found the optimum here, the return for lowering the learning rate slows down significantly. The cost only falls by about a factor of $1.6$ from $0.01$ to $0.003$.
 We are already using $20\,000$ training steps, and lowering the learning rate would demand extra steps, which has a cost. Note that three other configurations lie within the standard deviation of our best measure, so the margins are small, and concluding at one optimal configuration is not reasonable. With such small margins, we favour the cheaper configuration when validation costs are comparable within the spread across seeds. 
 
-For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. Within the tested range of $10$ to $50$ nodes per layer, the improvement in validation cost becomes smaller as we add more nodes. Going from $10$ to $30$ nodes results in a $33\%$ decrease in cost for $3.5\times$ extra time, while going from $30$ to $50$, only give $14\%$ decrease for $1.4\times$ extra time. Hence, we use $50$ nodes for the rest of the tuning. 
+For the trial network, adding more layers improves the cost more and more, suggesting deep networks could be beneficial. The best learning rate is found in the middle at $0.01$. The suggested best configuration is $5$ layers $\times$ $50$ nodes each layer. Within the tested range of $10$ to $50$ nodes per layer, the improvement in validation cost becomes smaller as we add more nodes. Going from $10$ to $30$ nodes results in a $33\%$ decrease in cost for $3.5\times$ extra time, while going from $30$ to $50$, only gives a $14\%$ decrease for $1.4\times$ extra time. Hence, we use $50$ nodes for the rest of the tuning. 
 
-To investigate whether additional depth helps the kink-free trial network, we trained it with $1,\ldots,8$ hidden layers, $50$ nodes per layer and five seeds, using GELU for this scan. Figure~\ref{fig:depth} shows that the reduction in mean validation cost from five to eight layers is smaller than the spread across seeds. Eight layers give a slightly lower mean, but increase training time from $64$s to $98$s. We therefore retain five layers as a compromise between cost and accuracy. 
+To investigate whether additional depth helps the kink-free trial network, we trained it with $1,\ldots,8$ hidden layers, $50$ nodes per layer and five seeds, using GELU for this scan. Figure~\ref{fig:depth} shows that the reduction in mean validation cost from five to eight layers is smaller than the spread across seeds. Eight layers give a slightly lower mean, but increase training time from $64$~s to $98$~s. We therefore retain five layers as a compromise between cost and accuracy. 
 
 \begin{figure}[htbp]
 \centering

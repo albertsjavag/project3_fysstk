@@ -1,7 +1,131 @@
+\subsection{Deriving the Black--Scholes equation by replication}
+\label{sec:replic}
+
+We want to reproduce the option's payoff using the stock and the money market account. Consider the portfolio
+\begin{equation*}
+    \Pi_t=\Delta_t S_t+\beta_t B_t.
+\end{equation*}
+We rebalance by moving money between these two assets, without adding or withdrawing money. The portfolio is therefore self-financing, so
+\begin{align*}
+    d\Pi_t
+    &=\Delta_t\,dS_t+\beta_t\,dB_t\\
+    &=\left(\Delta_t\mu S_t+\beta_t rB_t\right)dt
+      +\Delta_t\sigma S_t\,dW_t.
+\end{align*}
+If this portfolio replicates the payoff at expiry, $\Pi_T=\max\{S_T-K,0\}$, the absence of arbitrage requires its value to equal the option price before expiry as well:
+\begin{equation*}
+    \Pi_t=C(S_t,t).
+\end{equation*}
+Their changes must therefore agree, $d\Pi_t=dC_t$. From Itô's lemma, we have
+\begin{align*}
+    dC_t
+    &=\left(
+        \frac{\partial C}{\partial t}
+        +\mu S_t\frac{\partial C}{\partial S}
+        +\frac{1}{2}\sigma^2S_t^2
+         \frac{\partial^2 C}{\partial S^2}
+      \right)dt\\
+    &\quad+\sigma S_t
+      \frac{\partial C}{\partial S}\,dW_t.
+\end{align*}
+For $S_t>0$ and $\sigma>0$, matching the random terms gives
+\begin{equation*}
+    \Delta_t\sigma S_t
+    =\sigma S_t\frac{\partial C}{\partial S}
+    \quad\Longrightarrow\quad
+    \Delta_t=\frac{\partial C}{\partial S}.
+\end{equation*}
+The remaining portfolio value must be held in the money market account:
+\begin{equation*}
+    \beta_t B_t
+    =C-\Delta_t S_t
+    =C-S_t\frac{\partial C}{\partial S}.
+\end{equation*}
+
+Now we match the drift terms and insert these holdings:
+\begin{align*}
+    &\frac{\partial C}{\partial t}
+    +\mu S_t\frac{\partial C}{\partial S}
+    +\frac{1}{2}\sigma^2S_t^2
+     \frac{\partial^2 C}{\partial S^2}\\
+    &\qquad=
+    \mu S_t\frac{\partial C}{\partial S}
+    +r\left(C-S_t\frac{\partial C}{\partial S}\right).
+\end{align*}
+The terms involving $\mu$ cancel. Rearranging and writing $S$ for the current stock price gives
+\begin{equation*}
+    \frac{\partial C}{\partial t}
+    +\frac{1}{2}\sigma^2S^2
+     \frac{\partial^2 C}{\partial S^2}
+    +rS\frac{\partial C}{\partial S}
+    -rC=0,
+\end{equation*}
+which is the Black--Scholes equation.
+
+\subsection{Transforming Black--Scholes into the heat equation}
+\label{sec:heat}
+
+With $x=\ln(S/K)$, $\tau=\sigma^2(T-t)/2$ and $C(S,t)=Kv(x,\tau)$, the chain rule gives
+\begin{align*}
+    C_t&=-\frac{K\sigma^2}{2}v_\tau,\\
+    SC_S&=Kv_x, \qquad
+    S^2C_{SS}=K(v_{xx}-v_x).
+\end{align*}
+Inserting these into the Black--Scholes equation and writing $k=2r/\sigma^2$, we obtain
+\begin{equation*}
+    v_\tau=v_{xx}+(k-1)v_x-kv.
+\end{equation*}
+To remove the last two terms, we set $v=e^{ax+b\tau}u$. Substitution gives
+\begin{equation*}
+    u_\tau=u_{xx}+(2a+k-1)u_x
+    +\bigl(a^2+(k-1)a-k-b\bigr)u.
+\end{equation*}
+Choosing
+\begin{equation*}
+    a=-\frac{k-1}{2},
+    \qquad b=-\frac{(k+1)^2}{4}
+\end{equation*}
+therefore leaves $u_\tau=u_{xx}$ and gives
+\begin{equation*}
+    C(S,t)=K e^{-(k-1)x/2-(k+1)^2\tau/4}u(x,\tau).
+\end{equation*}
+
+At expiry, $\tau=0$ and $S=Ke^x$. Transforming the payoff then gives
+\begin{align*}
+    u(x,0)
+    &=e^{(k-1)x/2}\max\{e^x-1,0\}\\
+    &=\max\left\{
+        e^{(k+1)x/2}-e^{(k-1)x/2},0
+    \right\}.
+\end{align*}
+
+\subsection{Separation of variables}
+\label{sec:sepvar}
+
+We want to solve $u_\tau=u_{xx}$ on $[0,1]$ with $u(0,\tau)=u(1,\tau)=0$ and $u(x,0)=\sin(\pi x)$. Assume a solution of the form $u(x,\tau)=X(x)F(\tau)$. Substituting and separating the variables gives
+\begin{equation*}
+    \frac{F'}{F}=\frac{X''}{X}=-\lambda,
+\end{equation*}
+where both sides must be constant since they depend on different variables. Thus,
+\begin{equation*}
+    X''+\lambda X=0,
+    \qquad F'+\lambda F=0.
+\end{equation*}
+The zero boundary values give the non-trivial spatial solutions
+\begin{equation*}
+    X_n(x)=\sin(n\pi x), \qquad
+    \lambda_n=n^2\pi^2, \qquad n=1,2,\ldots
+\end{equation*}
+with time dependence $F_n(\tau)\propto e^{-n^2\pi^2\tau}$. Our initial condition contains only the $n=1$ mode, with amplitude one, so the solution is
+\begin{equation*}
+    u(x,\tau)=e^{-\pi^2\tau}\sin(\pi x).
+\end{equation*}
+
+
+
 \subsection{Choosing $x \in [-L, L]$}
 
-At the right boundary we ran with  $C \approx S$ (method a) and $C \approx S - K e^{-r(T -t)}$ (method b). The boundary for (a) gives the biggest price error in the right boundary, and the errors are exactly $Ke^{-r(T - t)}$. The second method gets the biggest error at strike, so the boundary does not contribute. Our conclusion is that $L=0.5$ is to short and $L = 1.5$ does not improve our results. 
-Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61$) with one year to expiry, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. 
+At the right boundary we ran with  $C \approx S$ (method a) and $C \approx S - K e^{-r(T -t)}$ (method b). The boundary for (a) gives the biggest price error in the right boundary, and the errors are exactly $Ke^{-r(T - t)}$. The second method gets the biggest error at strike, so the boundary does not contribute. Our conclusion is that $L=0.5$ is too short and $L = 1.5$ does not improve our results. Using $L = 0.5$ we get the largest error in the left boundary of $0.064$ ($S = 61$) with one year to expiry, but with one year left, the option is not worthless there. $L = 1.5$ yields the same result as for $L = 1$ ($0.017$ and $0.002$), so a wider domain does not improve the results. 
 
 \begin{table}[htbp]
 \caption{Largest price error of the scheme ($\Delta x = 0.01$) for each cut-off $L$ and right boundary, and where it lies.
