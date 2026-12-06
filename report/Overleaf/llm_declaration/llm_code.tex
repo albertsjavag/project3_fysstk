@@ -1,3 +1,4 @@
+\clearpage
 \subsection{Code generation and assistance}
 
 The levels are: 0 (none), 1 (debugging), 2 (snippet), 3 (skeleton) and 4 (substantial).
@@ -17,7 +18,7 @@ We have read, tested and understood all the code we hand in.
 File & Level & What we did, and what Claude did \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Shared code}} \\
-\path{src/optimiser.py} & 0 & Our own code from project 1 (plain gradient descent, momentum, RMSprop and Adam). Claude changed \texttt{np.sqrt} to \texttt{jnp.sqrt} so it runs under \texttt{jax.jit}.\\
+\path{src/optimiser.py} & 1 & Our own code from project 1 (plain gradient descent, momentum, RMSprop and Adam). Claude changed \texttt{np.sqrt} to \texttt{jnp.sqrt} so it runs under \texttt{jax.jit}.\\
 \rowline
 \path{src/plotting.py} & 1 & Our own code from project 2 (figure settings and \texttt{save\_fig}). Claude made the column figures narrower so the fonts keep their size in the report. \\
 \rowline

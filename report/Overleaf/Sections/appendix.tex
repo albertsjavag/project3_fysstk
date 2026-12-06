@@ -121,6 +121,68 @@ with time dependence $F_n(\tau)\propto e^{-n^2\pi^2\tau}$. Our initial condition
     u(x,\tau)=e^{-\pi^2\tau}\sin(\pi x).
 \end{equation*}
 
+\subsection{The ramp solution}
+\label{sec:ramp}
+
+For the initial condition $R(x,0)=\max\{x,0\}$,
+the heat kernel gives
+\begin{equation*}
+    R(x,\tau)=\int_0^\infty
+    \frac{y}{\sqrt{4\pi\tau}}
+    e^{-(x-y)^2/(4\tau)}\,dy.
+\end{equation*}
+Let $w=\sqrt{2\tau}$ and substitute $z=(y-x)/w$.
+Then $y=x+wz$, and the integral becomes
+\begin{align*}
+    R(x,\tau)
+    &=\int_{-x/w}^\infty (x+wz)\varphi(z)\,dz\\
+    &=x\int_{-x/w}^\infty\varphi(z)\,dz
+      +w\int_{-x/w}^\infty z\varphi(z)\,dz.
+\end{align*}
+By symmetry of the standard normal distribution, the first integral is $\Phi(x/w)$. Since
+$\varphi'(z)=-z\varphi(z)$, the second is
+$\varphi(-x/w)=\varphi(x/w)$. Therefore,
+\begin{equation*}
+    R(x,\tau)=x\Phi\left(\frac{x}{w}\right)
+    +w\varphi\left(\frac{x}{w}\right),
+    \qquad \tau>0.
+\end{equation*}
+As $\tau\to0$, this approaches $\max\{x,0\}$, recovering the initial condition.
+
+\subsection{Truncation error of the explicit scheme}
+\label{sec:taylor}
+
+We Taylor expand the exact solution about $(x_j,\tau_n)$. For the forward difference in time, this gives
+\begin{equation*}
+    \frac{u(x_j,\tau_n+\Delta\tau)-u(x_j,\tau_n)}
+         {\Delta\tau}
+    =u_\tau+\frac{\Delta\tau}{2}u_{\tau\tau}
+    +\mathcal{O}(\Delta\tau^2).
+\end{equation*}
+In space, adding the expansions at $x_j+\Delta x$ and $x_j-\Delta x$ cancels the odd-order terms:
+\begin{align*}
+    &u(x_j+\Delta x,\tau_n)-2u(x_j,\tau_n)
+      +u(x_j-\Delta x,\tau_n)\\
+    &\qquad=\Delta x^2u_{xx}
+      +\frac{\Delta x^4}{12}u_{xxxx}
+      +\mathcal{O}(\Delta x^6).
+\end{align*}
+Dividing by $\Delta x^2$ therefore gives
+\begin{align*}
+    &\frac{u(x_j+\Delta x,\tau_n)-2u(x_j,\tau_n)
+          +u(x_j-\Delta x,\tau_n)}{\Delta x^2} \\
+    &~~~~ =u_{xx}+\frac{\Delta x^2}{12}u_{xxxx}
+      +\mathcal{O}(\Delta x^4).
+\end{align*}
+
+The truncation error $T$ is the time difference minus the spatial difference when evaluated on the exact solution. Since $u_\tau=u_{xx}$, the leading terms cancel:
+\begin{align*}
+    T&=\frac{\Delta\tau}{2}u_{\tau\tau}
+       -\frac{\Delta x^2}{12}u_{xxxx}
+       +\mathcal{O}(\Delta\tau^2+\Delta x^4)\\
+     &=\mathcal{O}(\Delta\tau)+\mathcal{O}(\Delta x^2).
+\end{align*}
+All derivatives are evaluated at $(x_j,\tau_n)$, and the expansions assume sufficient smoothness.
 
 
 \subsection{Choosing $x \in [-L, L]$}

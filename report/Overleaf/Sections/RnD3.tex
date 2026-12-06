@@ -21,11 +21,11 @@ To investigate whether additional depth helps the kink-free trial network, we tr
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/depth.png}
-\caption{A kink-free network trained for $1, ..., 8$ layers with $50$ nodes each. The green line is the mean over the $5$ seeds, while each dot corresponds to a single trained network. The y-axis is log-scale}
+\caption{A kink-free network trained for $1, ..., 8$ layers with $50$ nodes each. The green line is the mean over the $5$ seeds, while each dot corresponds to a single trained network. The y-axis is log-scale.}
 \label{fig:depth}
 \end{figure}
 
-In Figure~\ref{fig:activation} we measure the validation cost using different activation functions for our networks. $\operatorname{ReLU}$ is hatched because its second derivative is zero almost everywhere, while jumps in its first derivative are missed by the pointwise residual used in validation. In the trial function, $g$ and the prefactor in Eq.~\eqref{eq:trial} can still contribute curvature, but the network's derivative jumps remain undetected. A low validation cost can therefore be misleading. For the trial network, GELU and swish get the lowest error. Using GELU instead of tanh results in a $40\%$ decrease in validation cost, and the difference is bigger than the spread. The PINN network has tanh, GELU and swish all similar within their spread across seeds, so no conclusion can be made here. For both networks, GELU has a slightly lower mean validation than swish, so we choose it as our activation as we continue tuning the network. 
+In Figure~\ref{fig:activation} we measure the validation cost using different activation functions for our networks. $\operatorname{ReLU}$ is hatched because its second derivative is zero almost everywhere, while jumps in its first derivative are missed by the pointwise residual used in validation. In the trial function, $g$ and the prefactor in Eq.~\eqref{eq:trial} can still contribute curvature, but the network's derivative jumps remain undetected. A low validation cost can therefore be misleading. For the trial network, GELU and swish get the lowest validation cost. Using GELU instead of tanh results in a $40\%$ decrease in validation cost, and the difference is bigger than the spread. The PINN network has tanh, GELU and swish all similar within their spread across seeds, so no conclusion can be made here. For both networks, GELU has a slightly lower mean validation than swish, so we choose it as our activation as we continue tuning the network. 
 
 \begin{figure}[htbp]
 \centering
@@ -40,20 +40,20 @@ The weighted loss in Eq.~\eqref{eq:cost_pinn} introduces a trade-off: increasing
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/loss_weights.png}
-\caption{Trained a PINN with different weights. y-axis show each term measured with no weights after training. The blue show the residuals, and red shows initial conditions (payoff). The bands mark $\pm$ one std. over $3$ seeds. The boundary conditions term is left out due to low numbers ($10^{-7}$ to $10^{-5}$) and would only disturb the figure.}
+\caption{PINN trained with different weights. The y-axis show each term measured with no weights after training. Blue shows the residual, and red shows initial conditions (payoff). The bands mark $\pm$ one std. over $3$ seeds. The boundary conditions term is left out due to low numbers ($10^{-7}$ to $10^{-5}$) and would only disturb the figure.}
 \label{fig:loss_weights}
 \end{figure}
 
-In Section~\ref{sec:implementation} we find Figure~\ref{fig:collocation}, which describes how we explore having collocation points uniformly distributed versus having more points near the kink where the network struggles to learn. We train both the kink-free network and PINN with $n \in \{250, 1000, 4000\}$ points. For the kink-free trial network, adding more points helps, but the reward decreases for larger $n$. We also found that the clustered points only helped the trial network for $n = 4000$, it is around $2$ times better. For $n=250$ and $1000$, uniform sampling gave a slightly lower mean validation cost, but the differences were within the spread across seeds. For the PINN, clustering points near the kink never resulted in a lower cost, thus evenly spaced points appear beneficial here. 
+In Section~\ref{sec:implementation} we find Figure~\ref{fig:collocation}, which describes how we explore having collocation points uniformly distributed versus having more points near the kink where the network struggles to learn. We train both the kink-free network and PINN with $n \in \{250, 1000, 4000\}$ points. For the kink-free trial network, adding more points helps, but the reward decreases for larger $n$. We also found that the clustered points only helped the trial network for $n = 4000$, there it is about twice as good. For $n=250$ and $1000$, uniform sampling gave a slightly lower mean validation cost, but the differences were within the spread across seeds. For the PINN, clustering points near the kink never resulted in a lower cost, thus uniformly distributed points appear beneficial here. 
 
 
-Every scan up to this point used Adam for gradient descent, but we have to verify that it actually performs best in our context. We implement a quick scan for this purpose by training the trial network with 1000 uniformly distributed points. The results are clear, Adam has the lowest validation cost of $6.25\times10^{-3}$, about half that of RMSProp which got $1.39\times10^{-2}$. Plain gradient descent and momentum both lie in the same range with much higher validation cost than Adam. 
+Every scan up to this point used Adam for gradient descent, but we have to verify that it actually performs best in our context. We implement a quick scan for this purpose by training the trial network with 1000 uniformly distributed points. The results are clear, Adam has the lowest validation cost of $6.25\times10^{-3}$, about half that of RMSprop which got $1.39\times10^{-2}$. Plain gradient descent and momentum both lie in the same range with much higher validation cost than Adam. 
 
 In Table~\ref{tab:hyperparameters} we summarize our final configurations, recapitulating all of the scans in this section. For optimization, Adam clearly was our best choice for the trial network, but this is not tested for the PINN. For the trial network validation cost was at its lowest between $3300$ and $5350$ out of $6000$ iterations, so the budget was enough. For PINN it was between $16\,950$ and $19\,800$ of $20\,000$, so right near the end. More iterations here might help, but this is not tested. 
  
 \begin{table}[htbp]
 \centering
-\caption{A summary of our chosen hyper-parameters after tuning the network. Training time here refers to the final training, not from any previous scan.}
+\caption{A summary of our chosen hyperparameters after tuning the networks. Training time here refers to the final training, not from any previous scan.}
 \label{tab:hyperparameters}
 \begin{tabular}{lcc}
 \hline\hline
@@ -73,13 +73,13 @@ Training time                & $155 \pm 6$ s & $333 \pm 9$ s \\
 \end{tabular}
 \end{table}
 
-Finally, we compare the tuned network to pre-tuning and to the scheme, both kink-free and plain with $\Delta x = 1/10$. For the first time in this section we use the exact solution $u_{exact}$ when we in Figure~\ref{fig:tuning_vs_expiry} plot the $\max$ error of the networks against different times to expiry. Figure~\ref{fig:tuning_vs_expiry} shows that tuning reduces the kink-free trial's one-week error by about $18$ times, bringing it close to the kink-free scheme across the tested maturities. PINN, however, becomes slightly less accurate near expiry. This is consistent with the initial-condition error discussed in Sec.~\ref{sec:RnD2}: tuning reduced the condition weight from $100$ to $10$, which Figure~\ref{fig:loss_weights} shows increases the initial-condition error. Since the architecture, activation and collocation points also changed, this provides a possible explanation rather than an isolated effect of the weight. 
+Finally, we compare the tuned network to pre-tuning and to the scheme, both kink-free and plain with $\Delta x = 1/10$. For the first time in this section we use the exact solution $u_{\mathrm{exact}}$ when we in Figure~\ref{fig:tuning_vs_expiry} plot the $\max$ error of the networks against different times to expiry. Figure~\ref{fig:tuning_vs_expiry} shows that tuning reduces the kink-free trial's one-week error by about $18$ times, bringing it close to the kink-free scheme across the tested maturities. PINN, however, becomes slightly less accurate near expiry. This is consistent with the initial-condition error discussed in Sec.~\ref{sec:RnD2}: tuning reduced the condition weight from $100$ to $10$, which Figure~\ref{fig:loss_weights} shows increases the initial-condition error. Since the architecture, activation and collocation points also changed, this provides a possible explanation rather than an isolated effect of the weight. 
 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{Code/figures/tuning_vs_expiry.png}
-\caption{$\max$ error against time to expiry between $1$week and $1$year. The gray dashed line shows the scheme with $\Delta x= 1/10$, and the gray dotted is the kink-free scheme with the same $\Delta x$. The green dashed shows the kink-free trial network before tuning, and the green solid line shows the same network after tuning. Similarly, blue dashed and solid lines are PINN before and after tuning. $u_{exact}$ is used for the first time in this section.
+\caption{$\max$ error against time to expiry between $1$ week and $1$ year. The gray dashed line shows the scheme with $\Delta x= 1/10$, and the gray dotted is the kink-free scheme with the same $\Delta x$. The green dashed shows the kink-free trial network before tuning, and the green solid line shows the same network after tuning. Similarly, blue dashed and solid lines are PINN before and after tuning. $u_{exact}$ is used for the first time in this section.
 The y-axis is log-scale.}
 \label{fig:tuning_vs_expiry}
 \end{figure}
