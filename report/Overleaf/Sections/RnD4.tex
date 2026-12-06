@@ -1,12 +1,13 @@
-% litt kortere: men er for å svare på part e
-% Oppgavetekst: 
-% Critical assessment: 
-%Finally, present a critical assessment of the          methods you have studied and discuss the potential
-% for solving differential equations with machine       learning methods: when does a neural network
-%   solver make sense compared with a classical         scheme, what does it cost, what guarantees does it
-%   give, and where is the field going (inverse problems, high dimensions, data-driven terms in the
-%   equations)?
+
 \subsection{Critical assessment}
 
-For one stock, a fine grid is both cheaper and better than the network, e.g. the scheme with $\Delta x$ uses $305$ ms and beats the network 
+For one stock, a fine grid is both cheaper and better far away from maturity. The scheme with $\Delta x = 0.01$ uses $305$ ms and beats the kink-free trial network ($155$~s training time) at $1$ year. Near maturity the kink-free network is similar to the kink-free scheme, but the advantage comes from handling the kink analytically, and we can do the same for the scheme. 
 
+The scheme's costs grows with $\mathcal{O}(\Delta x^{-3})$ while the networks cost $\mathcal{O}(n_{\mathrm{iter}} \cdot n_{\mathrm{col}} \cdot P)$ (where $P$ is the number of parameters) to train, and $\mathcal{O}(P)$ per point to evaluate. The scheme has theory for how quickly the error falls with cost, while the networks must be tuned empirically because there is no known connection between cost and error. 
+
+The scheme guarantees stability and second order convergence for smooth solutions. There exists no guarantee that training finds the correct solution~\cite[p.~688]{raissi2019}. The networks have residuals which do not see the kink. The naive network has a similar validation cost to the other networks, but its error is $600\times$ larger at $1$ week. 
+
+
+Solving high-dimensional PDEs has been a difficult problem due to the ``curse of dimensionality''. The computational cost for solving PDEs grows exponentially with the dimensionality~\cite{han2018}. If we were to increase the number of underlying assets, the cost of using the scheme would blow up quickly. 
+
+In Black-Scholes the volatility $\sigma$ is the unknown parameter the markets care about. An inverse problem would be finding $\sigma$ from observed option prices. The PINN can also solve inverse problems, where the unknown parameters in the equation are found from data~\cite{raissi2019}.
